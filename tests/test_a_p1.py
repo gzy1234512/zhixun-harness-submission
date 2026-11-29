@@ -129,7 +129,7 @@ class TrainFlowTests(unittest.TestCase):
     def run_local(self, rnd):
         with patch.object(submission.tempfile, "TemporaryDirectory",
                           side_effect=lambda prefix, dir: TemporaryDirectory(prefix=prefix)):
-            submission.train(rnd)
+            submission.train_extensions(rnd)
 
     def test_planned_hold_skips_fit_and_upload(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -1,3 +1,5 @@
+> 历史版本记录（2026-11-26）。当前 A/B 替换与验收见 [2026-11-30 实验记录](docs/experiment-record-2026-11-30.md)。下文指标与镜像信息仍对应原版本。
+
 # 智训引擎 | 赛用 Harness SDK 1.0.4
 
 赛用入口为 `/app/harness.py describe|train|predict`。模型访问经 `host_gateway_rpc`，协议为 `contest.harness.workspace.v2`。本版在与当前沙箱 CPU 和内存上限相匹配的 Docker 容器中，以本地宿主驱动真实 PyTRiO `Qwen/Qwen3.8-27B`，各完成 A、B、C 10 轮。台账分开记录本地宿主回执、PyTRiO 上游请求、平台待验证项。

@@ -1,0 +1,423 @@
+{
+  "instruction": "Local reproduction of the host task contract. Use only the permitted training projection and actual measurements. Continue the mounted parent. Select one valid artifact and cite this round's model call.\n{\"dataset_key\": \"A\", \"prompt_version\": \"industrial-workspace-flexible-v3\", \"round_index\": 4, \"run_id\": \"contest-104-a-p1-reset-live-1126\", \"stage_id\": \"public-replay\", \"task_contract\": {\"metric\": \"macro_f1\", \"public_projection\": {\"train_path\": \"/data/train.jsonl\", \"validation_path\": \"/data/validation.jsonl\"}, \"task\": \"classification\"}}\n\nChoose the industrial action using only the given measured facts. The engine computes improvement direction and blocks an ineligible child. Output only a JSON object with selection, next_action, and reason. Choose child only when eligible_child is true and the measured gain justifies it. For next_action use an option from next_if_child or next_if_parent matching your selection. If that list is empty, use hold. Give a brief reason of at most 100 characters. A actions: decay_pair and ratio_ensemble correct ethanol/acetaldehyde; toluene_check adds a toluene/acetone verifier; decay_triad is a three-class variant; adam_small and adam_tiny continue the native model at reduced learning rates. classification is diagnostic public validation replay, not an official score. You may reject an eligible child because of per-class deterioration or weak support. In reason cite a per-class F1, recall, support, McNemar fact, or the failure. A duplicate was not submitted or remeasured; retain its mounted parent.",
+  "facts": {
+    "dataset": "A",
+    "round": 4,
+    "metric": "macro_f1",
+    "direction": "maximize",
+    "action": "ratio_ensemble",
+    "paired_parent": {
+      "macro_f1": 0.8806219018289454,
+      "accuracy": 0.9445337620578779
+    },
+    "child": {
+      "macro_f1": 0.9031890033434152,
+      "accuracy": 0.9614147909967846
+    },
+    "positive_is_better_gain": 0.022567101514469834,
+    "eligible_child": true,
+    "failure": null,
+    "candidate_actions_for_next_round": [
+      "decay_pair",
+      "ratio_ensemble",
+      "adam_small",
+      "adam_tiny",
+      "toluene_check",
+      "decay_triad"
+    ],
+    "next_if_parent": [
+      "adam_small",
+      "adam_tiny",
+      "decay_triad"
+    ],
+    "next_if_child": [
+      "adam_small",
+      "adam_tiny",
+      "toluene_check",
+      "decay_triad"
+    ],
+    "history_checkpoint_count": 3,
+    "recent_host_history": [
+      {
+        "id": "history-A-1",
+        "round": 1,
+        "action": "decay_pair",
+        "selection": "accepted",
+        "positive_is_better_gain": 0.16659217975007445
+      },
+      {
+        "id": "history-A-2",
+        "round": 2,
+        "action": "toluene_check",
+        "selection": "kept_parent",
+        "positive_is_better_gain": 0.010416657710600075
+      },
+      {
+        "id": "history-A-3",
+        "round": 3,
+        "action": "decay_pair",
+        "selection": "kept_parent"
+      }
+    ],
+    "recent_attempts": [
+      {
+        "parent": [
+          "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          null
+        ],
+        "train": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+        "action": "decay_pair",
+        "gain": 0.16659217975007445,
+        "decision": "accepted",
+        "failure": null,
+        "duplicate": null,
+        "evaluation_context": {
+          "stage": "public-replay",
+          "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+        },
+        "candidate_files_sha256": [
+          "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964"
+        ],
+        "action_resolution": {
+          "reason": "initial_first_available",
+          "requested": null
+        }
+      },
+      {
+        "parent": [
+          "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964"
+        ],
+        "train": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+        "action": "toluene_check",
+        "gain": 0.010416657710600075,
+        "decision": "kept_parent",
+        "failure": null,
+        "duplicate": null,
+        "evaluation_context": {
+          "stage": "public-replay",
+          "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+        },
+        "candidate_files_sha256": [
+          "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "sha256:ce92766a393015db11241ca163d021a77e57a432b676776a48c94602d14de112"
+        ],
+        "action_resolution": {
+          "reason": "planned",
+          "requested": "toluene_check"
+        }
+      },
+      {
+        "parent": [
+          "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964"
+        ],
+        "train": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+        "action": "decay_pair",
+        "gain": null,
+        "decision": "kept_parent",
+        "failure": "duplicate_of_parent",
+        "duplicate": {
+          "kind": "duplicate_of_parent",
+          "artifact_id": "local-A-1-m2"
+        },
+        "evaluation_context": {
+          "stage": "public-replay",
+          "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+        },
+        "candidate_files_sha256": [
+          "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964"
+        ],
+        "action_resolution": {
+          "reason": "planned",
+          "requested": "decay_pair"
+        }
+      },
+      {
+        "parent": [
+          "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964"
+        ],
+        "train": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+        "action": "ratio_ensemble",
+        "gain": 0.022567101514469834,
+        "decision": "accepted",
+        "failure": null,
+        "duplicate": null,
+        "evaluation_context": {
+          "stage": "public-replay",
+          "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+        },
+        "candidate_files_sha256": [
+          "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "sha256:2c44a0e1f54503b7736b1164942eac73c40e1c1b490bfb1df80eff3245172ac0"
+        ],
+        "action_resolution": {
+          "reason": "planned",
+          "requested": "ratio_ensemble"
+        }
+      }
+    ],
+    "classification": {
+      "source": "local public validation replay; platform macro_f1 remains authoritative",
+      "labels": [
+        "Ethanol",
+        "Ethylene",
+        "Ammonia",
+        "Acetaldehyde",
+        "Acetone",
+        "Toluene"
+      ],
+      "rows": 1244,
+      "parent": {
+        "per_class": {
+          "Ethanol": {
+            "f1": 0.8333333333333334,
+            "recall": 0.823170731707317,
+            "support": 164
+          },
+          "Ethylene": {
+            "f1": 0.9422776911076443,
+            "recall": 0.9041916167664671,
+            "support": 334
+          },
+          "Ammonia": {
+            "f1": 0.9950248756218906,
+            "recall": 1.0,
+            "support": 100
+          },
+          "Acetaldehyde": {
+            "f1": 0.8502024291497976,
+            "recall": 0.963302752293578,
+            "support": 109
+          },
+          "Acetone": {
+            "f1": 0.9962264150943396,
+            "recall": 0.9924812030075187,
+            "support": 532
+          },
+          "Toluene": {
+            "f1": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            135,
+            5,
+            1,
+            23,
+            0,
+            0
+          ],
+          [
+            22,
+            302,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            105,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            528,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "macro_f1": 0.8806219018289454,
+        "accuracy": 0.9445337620578779
+      },
+      "child": {
+        "per_class": {
+          "Ethanol": {
+            "f1": 0.9444444444444444,
+            "recall": 0.9329268292682927,
+            "support": 164
+          },
+          "Ethylene": {
+            "f1": 0.9422776911076443,
+            "recall": 0.9041916167664671,
+            "support": 334
+          },
+          "Ammonia": {
+            "f1": 0.9950248756218906,
+            "recall": 1.0,
+            "support": 100
+          },
+          "Acetaldehyde": {
+            "f1": 0.8744939271255061,
+            "recall": 0.9908256880733946,
+            "support": 109
+          },
+          "Acetone": {
+            "f1": 0.9962264150943396,
+            "recall": 0.9924812030075187,
+            "support": 532
+          },
+          "Toluene": {
+            "f1": 0.6666666666666666,
+            "recall": 1.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            153,
+            5,
+            1,
+            5,
+            0,
+            0
+          ],
+          [
+            7,
+            302,
+            0,
+            25,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            108,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            528,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "macro_f1": 0.9031890033434152,
+        "accuracy": 0.9614147909967846
+      },
+      "confusion_delta": [
+        [
+          18,
+          0,
+          0,
+          -18,
+          0,
+          0
+        ],
+        [
+          -15,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -3,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "changed_predictions": 48,
+      "mcnemar": {
+        "classes": [
+          "Ethanol",
+          "Acetaldehyde"
+        ],
+        "scope": "true labels in ethanol/acetaldehyde pair",
+        "support": 273,
+        "improved": 25,
+        "worsened": 4,
+        "p_value": 0.00010371580719947815,
+        "method": "two-sided exact binomial"
+      },
+      "toluene_support": 5
+    },
+    "duplicate": null,
+    "policy_context": {
+      "stage": "public-replay",
+      "train_sha256": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+      "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+    },
+    "state_migration": null,
+    "action_resolution": {
+      "reason": "planned",
+      "requested": "ratio_ensemble"
+    }
+  }
+}

@@ -15,11 +15,8 @@ RUN = "contest-104-a-p1-reset-live-1126"
 
 
 def large_context():
-    receipt = json.loads((ROOT / "runs" / RUN / "requests" / (RUN + "-A-04.json")).read_text())
-    state = json.loads((ROOT / "runs" / RUN / "A/04/state/memory.json").read_text())
-    facts = receipt["request"]["facts"]
-    facts["recent_attempts"] = state["attempts"][-4:]
-    return receipt["request"]["instruction"], facts
+    fixture = json.loads((ROOT / "tests/fixtures/gateway-large-context.json").read_text(encoding="utf-8"))
+    return fixture["instruction"], fixture["facts"]
 
 
 class GatewayInputTests(unittest.TestCase):

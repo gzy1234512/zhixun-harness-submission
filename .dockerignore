@@ -10,3 +10,7 @@ tests
 **/.env
 **/.env.*
 **/*.env
+vendor/reference/*/checkpoint.npz
+vendor/reference/*/public
+datasets
+data_sources

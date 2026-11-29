@@ -16,6 +16,8 @@ WORKDIR /app
 COPY --from=build /opt/venv /opt/venv
 COPY vendor/contest-harness-sdk-1.0.4/template/harness.py /app/harness.py
 COPY vendor/reference/A/baselines/model.py vendor/reference/A/baselines/data.py /app/contest_engine/reference/
+COPY vendor/reference/A/baselines /app/vendor/reference/A/baselines
+COPY vendor/reference/B/baselines /app/vendor/reference/B/baselines
 COPY contest_engine /app/contest_engine
 COPY contest_submission.py /app/contest_submission.py
 RUN mkdir -p /workspace /previous /model /data /state && chown 65534:65534 /workspace

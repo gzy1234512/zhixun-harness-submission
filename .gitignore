@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.tar
+*.tar.gz
+.DS_Store
+Thumbs.db
+vendor/reference/*/checkpoint.npz
+vendor/reference/*/public/
+runs/
+datasets/
+data_sources/downloads/

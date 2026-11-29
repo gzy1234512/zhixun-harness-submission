@@ -255,10 +255,14 @@ def decision(rnd, evidence, actions):
          "If that list is empty, use hold. Give a brief reason of at most 100 characters."},
         {"role": "user", "content": json_text(evidence)},
     ]
-    messages[0]["content"] += (" A actions: decay_pair and ratio_ensemble correct ethanol/acetaldehyde; "
+    if evidence.get("implementation") == "official-ab-20261130-v1":
+        messages[0]["content"] += (" baseline_1_epoch, baseline_2_epochs and baseline_4_epochs run the official "
+                                    "CPU MLP/Adam continuation for 1, 2 or 4 epochs. B predicts RUL in minutes.")
+    else:
+        messages[0]["content"] += (" A actions: decay_pair and ratio_ensemble correct ethanol/acetaldehyde; "
                                 "toluene_check adds a toluene/acetone verifier; decay_triad is a three-class variant; "
                                 "adam_small and adam_tiny continue the native model at reduced learning rates.")
-    if evidence["dataset"] == "A":
+    if evidence["dataset"] == "A" and not evidence.get("implementation"):
         messages[0]["content"] += (" classification is diagnostic public validation replay, not an official score. "
                                     "You may reject an eligible child because of per-class deterioration or weak support. "
                                     "In reason cite a per-class F1, recall, support, McNemar fact, or the failure. "
@@ -282,6 +286,13 @@ def decision(rnd, evidence, actions):
 
 
 def train(rnd):
+    if rnd.dataset_key in ("A", "B"):
+        from contest_engine.official_ab import train_baseline
+        return train_baseline(rnd)
+    return train_extensions(rnd)
+
+
+def train_extensions(rnd):
     start, cpu_start = monotonic(), process_time()
     dataset = rnd.dataset_key
     if rnd.task.get("task") != DATASETS[dataset]:
@@ -504,6 +515,11 @@ def train(rnd):
 
 @lru_cache(maxsize=1)
 def predictor(path, extension, dataset):
+    if dataset in ("A", "B"):
+        if extension is not None:
+            raise ValueError("official A/B runtime requires a native baseline checkpoint")
+        from contest_engine.official_ab import load_baseline
+        return load_baseline(path, dataset)
     return load(path, extension, dataset=dataset)
 
 
