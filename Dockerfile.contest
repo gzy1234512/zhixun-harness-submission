@@ -1,0 +1,12 @@
+ARG RUNTIME_IMAGE=zhixun-harness:v4-input-runtime-1130
+FROM ${RUNTIME_IMAGE}
+ENV ZHIXUN_ENGINE_CORRECTION=off ZHIXUN_DEVICE_MEDIAN=0 ZHIXUN_SKILLS=1 \
+    ZHIXUN_REFRESH_CONTROL=off PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    BASELINE_CPU_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+WORKDIR /app
+COPY contest_harness /app/contest_harness
+COPY contest_engine /app/contest_engine
+COPY legacy_c /app/legacy_c
+COPY ab_submission.py contest_submission.py harness.py /app/
+USER 65534:65534
+ENTRYPOINT ["python3", "/app/harness.py"]

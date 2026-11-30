@@ -1,0 +1,19 @@
+test_c_bad_reply_retries_measured_candidate_without_ending_in_hold (test_c_merge.CMergeTests.test_c_bad_reply_retries_measured_candidate_without_ending_in_hold) ... ok
+test_c_multifile_state_digest_and_ab_state_behavior (test_c_merge.CMergeTests.test_c_multifile_state_digest_and_ab_state_behavior) ... ok
+test_c_stage_change_resumes_experiment_and_saves_bound_plan (test_c_merge.CMergeTests.test_c_stage_change_resumes_experiment_and_saves_bound_plan) ... ok
+test_native_epoch_limit_survives_native_hash_change_and_stage_reopens_head (test_c_merge.CMergeTests.test_native_epoch_limit_survives_native_hash_change_and_stage_reopens_head) ... ok
+test_risk_metrics_must_exist_on_both_sides (test_c_merge.CMergeTests.test_risk_metrics_must_exist_on_both_sides) ... ok
+test_artifact_path_outside_the_mount_is_rejected (test_c_predict_target.PredictTargetTests.test_artifact_path_outside_the_mount_is_rejected) ... ok
+test_cached_validation_does_not_change_the_prediction (test_c_predict_target.PredictTargetTests.test_cached_validation_does_not_change_the_prediction) ... ok
+test_descriptor_must_name_the_mounted_checkpoint_and_extension (test_c_predict_target.PredictTargetTests.test_descriptor_must_name_the_mounted_checkpoint_and_extension) ... ok
+test_symlinked_checkpoint_is_rejected_and_never_cached (test_c_predict_target.PredictTargetTests.test_symlinked_checkpoint_is_rejected_and_never_cached) ... ok
+test_symlinked_extension_is_rejected (test_c_predict_target.PredictTargetTests.test_symlinked_extension_is_rejected) ... ok
+test_validation_runs_once_per_mount (test_c_predict_target.PredictTargetTests.test_validation_runs_once_per_mount) ... ok
+test_supplied_a_b_sources_are_unchanged (test_v4_routing.RoutingTests.test_supplied_a_b_sources_are_unchanged) ... ok
+test_training_and_prediction_routes (test_v4_routing.RoutingTests.test_training_and_prediction_routes) ... ok
+test_unsupported_dataset_is_rejected (test_v4_routing.RoutingTests.test_unsupported_dataset_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.071s
+
+OK

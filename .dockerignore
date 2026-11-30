@@ -1,0 +1,10 @@
+.git
+inputs
+runs
+reports
+.env
+.env.*
+**/*.env
+**/__pycache__
+**/checkpoint.npz
+vendor/reference/*/public

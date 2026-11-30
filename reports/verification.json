@@ -1,0 +1,48 @@
+{
+  "version": "v4",
+  "image": "zhixun-harness:v4",
+  "image_id": "sha256:c46c96776ecf76cba35f6be271e13169f35f9cb7d501f35c6be2a7aad32fdaee",
+  "project_tests": 14,
+  "sdk_tests": 18,
+  "offline_run_id": "contest-104-v4-abc-1130",
+  "offline_rounds": {
+    "A": 10,
+    "B": 10,
+    "C": 10
+  },
+  "metrics": {
+    "A": {
+      "macro_f1": 0.8880027566491182,
+      "accuracy": 0.952572347266881,
+      "acetaldehyde_tp": 105,
+      "acetaldehyde_n": 109
+    },
+    "B": {
+      "rmse": 658.5532484922468,
+      "mae": 540.733204977173
+    },
+    "C": {
+      "rmse": 47.4942687751518,
+      "mae": 33.75297974682287,
+      "nasa_score": 1548436542.8351073
+    }
+  },
+  "c_final_checkpoint_files_identical_to_original": true,
+  "c_entry_namespace_only": true,
+  "supplied_ab_files": {
+    "A": 20,
+    "B": 19
+  },
+  "image_runtime_source_files_verified": 25,
+  "paid_request_count": 0,
+  "official_platform_submitted": false,
+  "same_fixture_v3_v4_a_comparison": {
+    "same_data_same_initial_checkpoint_same_fixed_reply_policy": true,
+    "v3_run": "contest-104-v3-a-compare-1130",
+    "v4_run": "contest-104-v4-abc-1130",
+    "v3_macro_f1": 0.9140144152433306,
+    "v4_macro_f1": 0.8880027566491182,
+    "v4_minus_v3": -0.026011658594212395
+  },
+  "exported_image_check": "reports/exported-image-check.json"
+}

@@ -1,0 +1,15 @@
+{
+  "contest_engine/model.py": {
+    "original_sha256": "92abd48d8343066b1d94165eb356317102f16b84191045360a7061a4c324248f",
+    "copied_sha256": "92abd48d8343066b1d94165eb356317102f16b84191045360a7061a4c324248f"
+  },
+  "contest_engine/c_rul.py": {
+    "original_sha256": "3f79dbec8a78ce4d8aaa7f48e6fc202a36199370d6e56d40faadae2e9335f4bd",
+    "copied_sha256": "3f79dbec8a78ce4d8aaa7f48e6fc202a36199370d6e56d40faadae2e9335f4bd"
+  },
+  "entry": {
+    "original_sha256": "80da48708b3d74f8d800215a10357f020814d94cf2c506cd10e5985c6f3c9d90",
+    "namespace_only": true,
+    "import_replacements": 6
+  }
+}

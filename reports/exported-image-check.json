@@ -1,0 +1,14 @@
+{
+  "file": "E:\\ai比赛\\版本归档\\v4\\harness-v4.tar",
+  "size": 135010816,
+  "sha256": "de938d265cc8113357015d3b319af427101cdd992d7df0d72ebfda55b33261eb",
+  "repo_tags": [
+    "zhixun-harness:v4"
+  ],
+  "os": "linux",
+  "architecture": "amd64",
+  "config_sha256": "1bb68937d5012709e56c97bf14441b35e66907a2c08dd456acfa63be08d8309d",
+  "layer_count": 14,
+  "exported_runtime_sources_match": true,
+  "runtime_source_file_count": 25
+}

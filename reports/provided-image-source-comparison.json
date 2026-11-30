@@ -1,0 +1,7 @@
+{
+  "contest_submission.py": true,
+  "contest_engine/model.py": true,
+  "contest_engine/previous_model.py": true,
+  "contest_engine/previous_submission.py": true,
+  "contest_engine/transfer.py": true
+}

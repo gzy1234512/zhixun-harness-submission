@@ -1,0 +1,13 @@
+{
+  "version": "v4",
+  "date": "2026-11-30",
+  "image": "zhixun-harness:v4",
+  "image_id": "sha256:c46c96776ecf76cba35f6be271e13169f35f9cb7d501f35c6be2a7aad32fdaee",
+  "base_runtime_image": "zhixun-harness:v4-input-runtime-1130",
+  "input_archives": "docs/input-manifest.json",
+  "c_lineage": "reports/c-source-lineage.json",
+  "verification": "reports/verification.json",
+  "v3_archive": "E:\\ai比赛\\版本归档\\v3",
+  "supplied_ab_files_unchanged": true,
+  "platform_submission": "not uploaded or created yet"
+}

@@ -1,0 +1,8 @@
+{
+  "same_data_same_initial_checkpoint_same_fixed_reply_policy": true,
+  "v3_run": "contest-104-v3-a-compare-1130",
+  "v4_run": "contest-104-v4-abc-1130",
+  "v3_macro_f1": 0.9140144152433306,
+  "v4_macro_f1": 0.8880027566491182,
+  "v4_minus_v3": -0.026011658594212395
+}

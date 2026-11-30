@@ -1,0 +1,10 @@
+inputs/
+runs/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+vendor/reference/*/checkpoint.npz
+vendor/reference/*/public/
+*.tar
+reports/platform*
