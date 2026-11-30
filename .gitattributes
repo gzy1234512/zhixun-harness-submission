@@ -1,8 +1,0 @@
-* text=auto eol=lf
-*.py text
-*.md text
-*.json text
-*.whl binary
-*.npz binary
-*.pdf binary
-*.tar binary

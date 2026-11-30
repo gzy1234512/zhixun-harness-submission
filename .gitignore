@@ -3,12 +3,9 @@ __pycache__/
 .venv/
 .env
 .env.*
-*.tar
-*.tar.gz
-.DS_Store
-Thumbs.db
+runs/
+reports/
+deliverables/
 vendor/reference/*/checkpoint.npz
 vendor/reference/*/public/
-runs/
-datasets/
-data_sources/downloads/
+*.tar

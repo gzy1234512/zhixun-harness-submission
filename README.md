@@ -1,104 +1,27 @@
-# 智训引擎 · 官方 A/B 与 C V2 整合版
+# v3 + B 振动校正整合版（2026-11-30）
 
-2026-11-30：A 替换为 `cpu-a-guide-20261110-v1`，B 替换为 `cpu-b-rul-20261110-v1`；C 沿用 11 月 26 日的 V2 实现。
-两份官方源码按原始字节保存于 `vendor/reference/{A,B}/baselines`，由 SDK 适配器直接调用各自的 `train_run`。
+[本次训练记录](docs/experiment-v3-b-vibration-2026-11-30.md) · [作品说明](docs/work-submission-v3-b-vibration-2026-11-30.md)
 
-平台 Harness SDK 1.0.4 的三任务闭环实验。每轮从平台挂载的父检查点出发，用公开训练投影拟合一个候选，
-在**同一份**公开验证投影上对比父与候选，由 Qwen 给出「保留/采用 + 下一步」，程序再按指标与风险门槛复核，
-决定本轮提交的工业模型。A 记 Macro-F1，B/C 记 RMSE。
+以归档 v3 为基础，仅移入提供源码包中的 B 振动校正。A 的 drift_blend、drift_kernel 和原有保护逻辑、C 的全部实现保留。原 v3 的源码包和镜像归档保持原样。
 
-| 项 | 值 |
-| --- | --- |
-| 统一镜像 | `zhixun-harness:official-ab-1130`（linux/amd64，SDK 1.0.4） |
-| 镜像与源码绑定 | `SOURCE_MANIFEST.txt`（镜像 id、源码哈希清单、构建与自检命令） |
-| 当前验收 | 本地公开数据与离线协议验收；尚未提交新平台版本 |
-| 起点 | 平台「训练起点」随包检查点：A 4,326 / B 865 / C 833 参数 |
-| 轮次 | A/B/C 各 10 轮 |
+运行代码只涉及三处：新增 `contest_engine/b_correction.py`；在 `contest_engine/model.py` 注册、训练和预测 B 校正；在 `contest_submission.py` 增加 B 每阶段尝试与 RMSE/MAE/临近失效保护。共用文件中 A/C 分支没有修改。B 校正模块与收到的 ZIP 内容逐字节相同。
 
-## 目录
-
-| 路径 | 说明 |
-| --- | --- |
-| `contest_submission.py` | 平台入口：`train(rnd)` 与 `predict(sample, model_dir)` |
-| `contest_engine/official_ab.py` | A/B 官方续训适配、检查点与单位校验、同轮测量与模型决策 |
-| `vendor/reference/{A,B}/baselines/` | A/B 官方模型、数据读取、训练、预测、配置与原始测试 |
-| `contest_engine/model.py` | C 通用模型工具及历史扩展实现；A/B 当前入口由 official_ab 接管 |
-| `contest_engine/c_rul.py` | C 的工况聚类残差头、±30/15 限幅、0.5 收缩候选、原生小步续训与缓存 |
-| `scripts/check_contest_104.py` | 本地宿主：真实交付协议、分块上传、公开验证评分、断点恢复 |
-| `scripts/contest_live_gateway.py` | 真实 Qwen 网关（本地使用，按次计量） |
-| `tests/` | 当前 A/B 续训与决策、数据导入、C 契约、历史扩展及网关输入回归 |
-| `scripts/prepare_contest_data.py` | 从平台下载或从本机任务包导入公开数据，校验哈希、行数和特征 |
-| `data_sources/` | 数据采集说明、官方源码哈希与公开投影清单 |
-| `docs/` | 验收结果、C 计时证据、实验记录、交接说明 |
-| `vendor/` | SDK 1.0.4 与 A 参考基线；不含平台任务数据与权重 |
-
-## 环境与构建
-
-Ubuntu 24.04 x86-64 或 WSL2 Ubuntu 24.04，可访问的 Docker，Python 3.12 + `python3.12-venv`。
+镜像：`zhixun-harness:v3-b-vibration-1130`；Linux amd64；Harness SDK 1.0.4。
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install --no-index --find-links docker/wheels \
-  --find-links docker/v17-training-wheels -r requirements-contest.lock
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-
-docker build --platform linux/amd64 -f Dockerfile.contest-base -t zhixun-python:ubuntu24 .
-docker build --network none --platform linux/amd64 --no-cache \
-  --build-arg PYTHON_IMAGE=zhixun-python:ubuntu24 -f Dockerfile.contest \
-  -t zhixun-harness:official-ab-1130 .
+docker build --network none --platform linux/amd64 --build-arg PYTHON_IMAGE=zhixun-python:ubuntu24 -f Dockerfile.contest -t zhixun-harness:v3-b-vibration-1130 .
+docker run --rm --network none --read-only --cpus 2 --memory 4g zhixun-harness:v3-b-vibration-1130 describe
+docker save -o harness-v3-B振动校正.tar zhixun-harness:v3-b-vibration-1130
 ```
 
-首次构建基础镜像需要 Ubuntu 软件源；训练镜像只用仓库内 wheel，构建期不需要网络。
+46 项工程测试、18 项 SDK 测试通过。B 完成 4 轮真实容器协议闭环，原 v3 与整合版的 A/C 各完成 1 轮同条件对照，指标完全一致。网关使用本地合成回复，没有付费调用。训练、上传、状态继承和最终独立重载均使用实际容器完成。本地公开数据上 B 校正的同批父子 RMSE 为 658.982174 / 651.076955 分钟；不代表平台隐藏得分。
 
-## 数据准备
+证据见 `reports/integration-b-1130/` 和 `reports/contest-submission-1.0.4/contest-104-v3-*-1130.json`。`docs/b_final2_*.json` 是收到的 B 源包附带的历史结果；其起始父模型与本次不同，应以本次整合复验记录为准。此前 A 结果保留在原有报告中，原 v3 简介见 `docs/README-v3-before-B.md`。
 
-```bash
-python -m scripts.prepare_contest_data --source-root /mnt/e/ai比赛 --tasks ABC
-```
-
-Windows 的输入路径使用 `E:\ai比赛`；新机器可从平台下载任务包。详见 [数据采集说明](data_sources/README.md)。
-
-## 自检
+源码包不包含公开数据、检查点、训练产物或密钥。复验时将授权公开任务包中的 `checkpoint.npz` 和 `public/*.jsonl` 放到 `vendor/reference/{A,B,C}/`；本地原有 `zhixun-python:ubuntu24` 为离线构建基础镜像，构建依赖轮子已随源码提供。
 
 ```bash
-docker run --rm --network=none zhixun-harness:official-ab-1130 describe   # sdk_version 1.0.4
 python -m unittest discover -s tests -v
 (cd vendor/contest-harness-sdk-1.0.4 && python -m unittest discover -s tests -t . -v)
+CONTEST_104_VALID_FIXTURE=1 python -m scripts.check_contest_104 --mode fixture --run-id contest-104-v3-b-reproduce --tasks B --rounds 4 --image zhixun-harness:v3-b-vibration-1130
 ```
-
-## 本地闭环（不计费）
-
-固定模型回复，跑真实工业拟合、公开验证与独立预测，不需要 API Key。
-
-```bash
-CONTEST_104_VALID_FIXTURE=1 python -m scripts.check_contest_104 --mode fixture \
-  --run-id contest-104-local-abc-10 --tasks ABC --rounds 10 \
-  --image zhixun-harness:official-ab-1130
-```
-
-使用数据准备命令将指定任务包导入 `vendor/reference/{A,B,C}/`。初始权重和公开数据不进入 Git 或运行镜像。运行记录写入 `runs/<run-id>/`，汇总写入 `reports/contest-submission-1.0.4/<run-id>.json`。
-
-## 来源与分工
-
-- **数据**：平台下发的公开训练/验证投影。A 来自 UCI 气体传感器阵列漂移数据集，B 来自 XJTU-SY 轴承加速退化数据，
-  C 来自 NASA C-MAPSS（FD001–FD004）。不使用隐藏标签。
-- **第三方**：numpy、scipy、scikit-learn，wheel 随仓库附带，构建期离线安装。
-- **工程实现**：由团队成员与 Harness 调用的大模型协作完成。方法取舍、动作顺序、每轮的接受/拒绝与最终验收由成员确认；
-  模型负责读写代码、跑实验、汇总结果。逐轮证据见 `runs/`，结论见 `reports/` 与 `docs/`。
-- **边界**：不在镜像内打包平台权重，不提交密钥，不把本地最终检查点当作平台父模型。
-
-## 变更记录
-
-- **2026-11-30**：替换 A/B 的运行入口为两份指定官方源码，增加原生 MLP 的 1/2/4 epoch 续训候选；B 保留分钟回归标签；增加平台任务数据下载/本机导入、完整性校验和来源清单。新增实验见 [本次记录](docs/experiment-record-2026-11-30.md)，11 月 26 日结果保留为历史版本。
-
-- **2026-11-26**：合并 C V2（`contest_engine/c_rul.py`）；修复预测入口对挂载产物的重复校验
-  （C 全量 23,049 行 105.6 s → 4.0 s，输出逐字节相同，指标不变）；补 11 条测试与验收文档；
-  当时的统一镜像归档 `126.2 MiB`，作为历史平台提交版本 v2 使用。
-- **2026-11-25**：A 增加比例支路与逐类事实、重复候选去重；C 状态支持多文件（`memory.json`、`c_core.npz`、
-  `c_native/`）。
-- **2026-11-18**：SDK 1.0.4 初版，A/B/C 全量本地闭环与第一次平台试运行。
-
-## 许可与致谢
-
-赛题与 SDK 由主办方提供；数据集版权归原作者所有，仅用于本次比赛。参考实现的网络结构来自官方 A CPU 任务包。

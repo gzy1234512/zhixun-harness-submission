@@ -1,0 +1,21 @@
+{
+  "version": "v3-b-vibration-1130",
+  "date": "2026-11-30",
+  "image": "zhixun-harness:v3-b-vibration-1130",
+  "image_id": "sha256:0b884f75c2cdcb0a469d39142f30b6ee7752b459be251d06a6af987b718cb62c",
+  "platform": "linux/amd64",
+  "sdk_version": "1.0.4",
+  "base_v3_source_sha256": "7290c03a0c2de11fb6b86f0ca38ca254ecd6e430c99701f637af78739b6764db",
+  "B_input_source_sha256": "eb9fca6ce66c0e6f523e5f90bc80b734b7161cbe98d9b68952c084d30144513b",
+  "runtime_changes": [
+    "contest_submission.py",
+    "contest_engine/model.py",
+    "contest_engine/b_correction.py"
+  ],
+  "preserved_A_C": true,
+  "tests": {
+    "project": 46,
+    "sdk": 18
+  },
+  "validation": "reports/integration-b-1130/verification.json"
+}

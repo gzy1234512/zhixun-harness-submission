@@ -43,7 +43,7 @@ class LiveGateway:
         self.directory = directory
         self.transport = PyTrioTransport(DEFAULT_BASE_URL, MODEL, os.environ.get("PYTRIO_API_KEY", "").strip())
         self.transport.thinking_mode = "prefix"
-        self.budget = PaidBudget(ledger_directory, 30)
+        self.budget = PaidBudget(Path(os.environ.get("CONTEST_104_LEDGER_DIRECTORY", str(ledger_directory))), 30)
         self.run_id = run_id
         self.mode = os.environ.get("CONTEST_104_PYTRIO_TRANSPORT", "openai")
         if self.mode not in ("openai", "sdk"):

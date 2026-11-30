@@ -1,0 +1,421 @@
+{
+  "plan": {
+    "candidate": "physical_035_90",
+    "recipe": [
+      "physics120",
+      0.35,
+      90.0
+    ],
+    "selection_min_gain": 0.02,
+    "each_grouped_partition_min_gain": 0.01,
+    "public_min_gain": 0.01,
+    "additional_partition": "rotated bearing index by condition, never used in the first screen",
+    "additional_guard": "worst grouped fold pooled RMSE must improve or remain equal"
+  },
+  "scope": "incremental training holdouts with previously pretrained initial checkpoint",
+  "winner": "physical_035_90",
+  "lobo": {
+    "scores": {
+      "control": {
+        "overall": {
+          "rmse": 638.0065341777449,
+          "mae": 454.2950398269097
+        },
+        "near_failure": {
+          "rmse": 240.98886087515197,
+          "mae": 123.47718390555688
+        },
+        "bearings": {
+          "Bearing1_1": {
+            "rmse": 94.65972789828932,
+            "mae": 74.7634975269677
+          },
+          "Bearing1_2": {
+            "rmse": 166.6399193759329,
+            "mae": 107.63504547072144
+          },
+          "Bearing1_3": {
+            "rmse": 546.8271479542612,
+            "mae": 403.7667261235155
+          },
+          "Bearing2_1": {
+            "rmse": 155.17405362554558,
+            "mae": 123.4062469901171
+          },
+          "Bearing2_2": {
+            "rmse": 588.3321261956439,
+            "mae": 348.75033893964144
+          },
+          "Bearing2_3": {
+            "rmse": 130.05000685885526,
+            "mae": 98.94786240068738
+          },
+          "Bearing3_1": {
+            "rmse": 987.7025358910898,
+            "mae": 895.2124315556078
+          },
+          "Bearing3_2": {
+            "rmse": 279.3223894494998,
+            "mae": 217.25224268555039
+          },
+          "Bearing3_3": {
+            "rmse": 409.80755923891525,
+            "mae": 324.7741058933904
+          }
+        }
+      },
+      "physical_035_90": {
+        "overall": {
+          "rmse": 591.9806656866097,
+          "mae": 422.7202717336003
+        },
+        "near_failure": {
+          "rmse": 218.43216951657524,
+          "mae": 110.16435962206712
+        },
+        "bearings": {
+          "Bearing1_1": {
+            "rmse": 70.97472313468045,
+            "mae": 51.40277277389357
+          },
+          "Bearing1_2": {
+            "rmse": 136.56442784436018,
+            "mae": 86.84444131786844
+          },
+          "Bearing1_3": {
+            "rmse": 519.927774196894,
+            "mae": 373.1856193579015
+          },
+          "Bearing2_1": {
+            "rmse": 138.91216114373918,
+            "mae": 111.0703295546932
+          },
+          "Bearing2_2": {
+            "rmse": 559.279210085852,
+            "mae": 322.51051305263593
+          },
+          "Bearing2_3": {
+            "rmse": 117.6763848563287,
+            "mae": 90.33419600401473
+          },
+          "Bearing3_1": {
+            "rmse": 910.545779453583,
+            "mae": 818.6120976308872
+          },
+          "Bearing3_2": {
+            "rmse": 278.12769133154313,
+            "mae": 219.81722879068917
+          },
+          "Bearing3_3": {
+            "rmse": 379.51390861693244,
+            "mae": 302.9433130378524
+          }
+        }
+      }
+    },
+    "checks": {
+      "rmse_improves": true,
+      "mae_improves": true,
+      "near_failure_mae_guard": true,
+      "worst_bearing_not_worse": true,
+      "per_bearing_limit": true
+    }
+  },
+  "original_confirmation": {
+    "scores": {
+      "control": {
+        "overall": {
+          "rmse": 661.3654448239816,
+          "mae": 459.9118414465864
+        },
+        "near_failure": {
+          "rmse": 245.07622911457904,
+          "mae": 127.35784137400418
+        },
+        "bearings": {
+          "Bearing1_1": {
+            "rmse": 120.39805864627832,
+            "mae": 87.83059535911777
+          },
+          "Bearing1_2": {
+            "rmse": 163.18524978617265,
+            "mae": 106.36049254318695
+          },
+          "Bearing1_3": {
+            "rmse": 547.1748980648845,
+            "mae": 401.0453144923346
+          },
+          "Bearing2_1": {
+            "rmse": 162.9931078992916,
+            "mae": 131.50667498236615
+          },
+          "Bearing2_2": {
+            "rmse": 564.6621459629805,
+            "mae": 333.98868334754894
+          },
+          "Bearing2_3": {
+            "rmse": 124.98296833813212,
+            "mae": 92.61246242764888
+          },
+          "Bearing3_1": {
+            "rmse": 1035.87547630552,
+            "mae": 922.6561595159893
+          },
+          "Bearing3_2": {
+            "rmse": 249.66182743466382,
+            "mae": 200.86356886388174
+          },
+          "Bearing3_3": {
+            "rmse": 436.8427707236559,
+            "mae": 355.9205072477587
+          }
+        }
+      },
+      "physical_035_90": {
+        "overall": {
+          "rmse": 615.8339572062067,
+          "mae": 428.6617917111712
+        },
+        "near_failure": {
+          "rmse": 221.75808819870795,
+          "mae": 113.46760808354345
+        },
+        "bearings": {
+          "Bearing1_1": {
+            "rmse": 99.85953321546631,
+            "mae": 68.55182263945694
+          },
+          "Bearing1_2": {
+            "rmse": 142.14140679920425,
+            "mae": 93.7432592975071
+          },
+          "Bearing1_3": {
+            "rmse": 524.6367011845573,
+            "mae": 377.69328769374096
+          },
+          "Bearing2_1": {
+            "rmse": 157.004284258555,
+            "mae": 126.976237653413
+          },
+          "Bearing2_2": {
+            "rmse": 536.7314528610818,
+            "mae": 310.55968182588447
+          },
+          "Bearing2_3": {
+            "rmse": 107.85925442412835,
+            "mae": 79.94012065276806
+          },
+          "Bearing3_1": {
+            "rmse": 958.4563833913754,
+            "mae": 842.2695623963737
+          },
+          "Bearing3_2": {
+            "rmse": 257.04449050634327,
+            "mae": 208.32431412590364
+          },
+          "Bearing3_3": {
+            "rmse": 394.7877751662213,
+            "mae": 319.5107216598984
+          }
+        }
+      },
+      "pooled_fold_rmse": {
+        "control": [
+          932.0501827633939,
+          273.7636646472816,
+          345.0342377029008
+        ],
+        "physical_035_90": [
+          862.5077671816642,
+          275.9262391817119,
+          318.1755741178918
+        ]
+      }
+    },
+    "checks": {
+      "rmse_improves": true,
+      "mae_improves": true,
+      "near_failure_mae_guard": true,
+      "worst_bearing_not_worse": true,
+      "per_bearing_limit": true,
+      "worst_fold_not_worse": true
+    }
+  },
+  "rotated_confirmation": {
+    "scores": {
+      "control": {
+        "overall": {
+          "rmse": 310.5308985756843,
+          "mae": 230.50071266713576
+        },
+        "near_failure": {
+          "rmse": 263.42712617435456,
+          "mae": 133.26915589165117
+        },
+        "bearings": {
+          "Bearing1_1": {
+            "rmse": 80.57856034671501,
+            "mae": 65.18827367092646
+          },
+          "Bearing1_2": {
+            "rmse": 192.19209721058235,
+            "mae": 130.6407294990451
+          },
+          "Bearing1_3": {
+            "rmse": 403.7060440445211,
+            "mae": 282.91099374327945
+          },
+          "Bearing2_1": {
+            "rmse": 164.37467661022598,
+            "mae": 126.95811058019027
+          },
+          "Bearing2_2": {
+            "rmse": 389.60145733027844,
+            "mae": 234.51365897102283
+          },
+          "Bearing2_3": {
+            "rmse": 157.88760756649955,
+            "mae": 124.78450100900015
+          },
+          "Bearing3_1": {
+            "rmse": 340.08435998652544,
+            "mae": 256.6521225799582
+          },
+          "Bearing3_2": {
+            "rmse": 285.7370414334901,
+            "mae": 229.68813374858917
+          },
+          "Bearing3_3": {
+            "rmse": 512.0602297208693,
+            "mae": 420.05881396650256
+          }
+        }
+      },
+      "physical_035_90": {
+        "overall": {
+          "rmse": 301.552667707376,
+          "mae": 224.69206520367132
+        },
+        "near_failure": {
+          "rmse": 239.67113987417306,
+          "mae": 118.49400564794192
+        },
+        "bearings": {
+          "Bearing1_1": {
+            "rmse": 56.643981563376784,
+            "mae": 38.24635108039818
+          },
+          "Bearing1_2": {
+            "rmse": 153.1393064257261,
+            "mae": 99.25535626505763
+          },
+          "Bearing1_3": {
+            "rmse": 389.4740344856399,
+            "mae": 264.84626098314294
+          },
+          "Bearing2_1": {
+            "rmse": 153.23119175272763,
+            "mae": 117.43159803717958
+          },
+          "Bearing2_2": {
+            "rmse": 362.57470065235793,
+            "mae": 205.7160660469023
+          },
+          "Bearing2_3": {
+            "rmse": 151.4068281260736,
+            "mae": 122.93674192887816
+          },
+          "Bearing3_1": {
+            "rmse": 339.344765781814,
+            "mae": 258.8947544656361
+          },
+          "Bearing3_2": {
+            "rmse": 283.22379027270904,
+            "mae": 229.08136164767302
+          },
+          "Bearing3_3": {
+            "rmse": 446.3595748313964,
+            "mae": 356.7062790055036
+          }
+        }
+      },
+      "pooled_fold_rmse": {
+        "control": [
+          262.9109518467796,
+          337.4500996575547,
+          346.85804115772413
+        ],
+        "physical_035_90": [
+          259.8513234073699,
+          295.3222387374359,
+          343.648408106657
+        ]
+      }
+    },
+    "checks": {
+      "rmse_improves": true,
+      "mae_improves": true,
+      "near_failure_mae_guard": true,
+      "worst_bearing_not_worse": true,
+      "per_bearing_limit": true,
+      "worst_fold_not_worse": true
+    }
+  },
+  "public": {
+    "control": {
+      "overall": {
+        "rmse": 635.5721125363481,
+        "mae": 519.9089966690503
+      },
+      "near_failure": {
+        "rmse": 292.87398590472867,
+        "mae": 223.62751823475512
+      },
+      "bearings": {
+        "Bearing1_4": {
+          "rmse": 299.53086285990855,
+          "mae": 261.0681263178539
+        },
+        "Bearing2_4": {
+          "rmse": 296.05701465330355,
+          "mae": 222.95256852316876
+        },
+        "Bearing3_4": {
+          "rmse": 661.8347741929894,
+          "mae": 548.9854033786035
+        }
+      }
+    },
+    "candidate": {
+      "overall": {
+        "rmse": 623.9492811419104,
+        "mae": 512.4211461260867
+      },
+      "near_failure": {
+        "rmse": 270.2783455358193,
+        "mae": 209.87684652849813
+      },
+      "bearings": {
+        "Bearing1_4": {
+          "rmse": 287.08119581121355,
+          "mae": 260.53445861729875
+        },
+        "Bearing2_4": {
+          "rmse": 277.2881519888753,
+          "mae": 209.31450381996066
+        },
+        "Bearing3_4": {
+          "rmse": 650.1444375886915,
+          "mae": 541.1080470191093
+        }
+      }
+    },
+    "checks": {
+      "rmse_improves": true,
+      "mae_improves": true,
+      "near_failure_mae_guard": true,
+      "worst_bearing_not_worse": true,
+      "per_bearing_limit": true
+    }
+  }
+}

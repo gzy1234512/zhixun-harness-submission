@@ -144,7 +144,7 @@ class TrainFlowTests(unittest.TestCase):
     def run_local(self, rnd):
         with patch.object(submission.tempfile, "TemporaryDirectory",
                           side_effect=lambda prefix, dir: TemporaryDirectory(prefix=prefix)):
-            submission.train_extensions(rnd)
+            submission.train(rnd)
 
     def test_adam_classification_uses_unchanged_mounted_parent_and_legacy_memory(self):
         with TemporaryDirectory() as temporary:

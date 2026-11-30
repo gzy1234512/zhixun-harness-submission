@@ -1,0 +1,408 @@
+{
+  "control": "final2 accepted B recipes residual→adam_small→adam_tiny, refit within each TRAIN fold",
+  "scope": "incremental screen. The supplied native initial weights had seen public TRAIN.",
+  "plan": {
+    "physical_half_120": [
+      "physics120",
+      0.5,
+      120.0
+    ],
+    "physical_full_200": [
+      "physics120",
+      1.0,
+      200.0
+    ],
+    "raw_half_120": [
+      "raw120",
+      0.5,
+      120.0
+    ],
+    "ridge_half_120": [
+      "physics_ridge",
+      0.5,
+      120.0
+    ]
+  },
+  "screen_gain_gate": 0.02,
+  "confirmation_gain_gate": 0.01,
+  "public_gain_gate": 0.01,
+  "winner": null,
+  "screen": {
+    "control": {
+      "overall": {
+        "rmse": 638.0065341777449,
+        "mae": 454.2950398269097
+      },
+      "near_failure": {
+        "rmse": 240.98886087515197,
+        "mae": 123.47718390555688
+      },
+      "bearings": {
+        "Bearing1_1": {
+          "rmse": 94.65972789828932,
+          "mae": 74.7634975269677
+        },
+        "Bearing1_2": {
+          "rmse": 166.6399193759329,
+          "mae": 107.63504547072144
+        },
+        "Bearing1_3": {
+          "rmse": 546.8271479542612,
+          "mae": 403.7667261235155
+        },
+        "Bearing2_1": {
+          "rmse": 155.17405362554558,
+          "mae": 123.4062469901171
+        },
+        "Bearing2_2": {
+          "rmse": 588.3321261956439,
+          "mae": 348.75033893964144
+        },
+        "Bearing2_3": {
+          "rmse": 130.05000685885526,
+          "mae": 98.94786240068738
+        },
+        "Bearing3_1": {
+          "rmse": 987.7025358910898,
+          "mae": 895.2124315556078
+        },
+        "Bearing3_2": {
+          "rmse": 279.3223894494998,
+          "mae": 217.25224268555039
+        },
+        "Bearing3_3": {
+          "rmse": 409.80755923891525,
+          "mae": 324.7741058933904
+        }
+      }
+    },
+    "physical_half_120": {
+      "overall": {
+        "rmse": 579.8953963731659,
+        "mae": 417.99800691919563
+      },
+      "near_failure": {
+        "rmse": 209.7190519790772,
+        "mae": 106.03141594709048
+      },
+      "bearings": {
+        "Bearing1_1": {
+          "rmse": 60.807793930150574,
+          "mae": 41.87700858516481
+        },
+        "Bearing1_2": {
+          "rmse": 120.69067850546931,
+          "mae": 78.44301422838927
+        },
+        "Bearing1_3": {
+          "rmse": 505.22089021218557,
+          "mae": 356.90336150231303
+        },
+        "Bearing2_1": {
+          "rmse": 134.41906820490652,
+          "mae": 108.15045945637874
+        },
+        "Bearing2_2": {
+          "rmse": 548.0100584244038,
+          "mae": 310.6108072548464
+        },
+        "Bearing2_3": {
+          "rmse": 113.30521135033024,
+          "mae": 88.33237931987163
+        },
+        "Bearing3_1": {
+          "rmse": 884.7441377626,
+          "mae": 792.0228105794682
+        },
+        "Bearing3_2": {
+          "rmse": 295.5680700339009,
+          "mae": 236.80465322359655
+        },
+        "Bearing3_3": {
+          "rmse": 377.2142729999066,
+          "mae": 306.6883416611354
+        }
+      }
+    },
+    "physical_full_200": {
+      "overall": {
+        "rmse": 563.8801495229839,
+        "mae": 425.3007746825223
+      },
+      "near_failure": {
+        "rmse": 193.68492406917287,
+        "mae": 104.23879229686447
+      },
+      "bearings": {
+        "Bearing1_1": {
+          "rmse": 56.72376600792983,
+          "mae": 44.38216489572012
+        },
+        "Bearing1_2": {
+          "rmse": 101.67104508176628,
+          "mae": 71.24148851609222
+        },
+        "Bearing1_3": {
+          "rmse": 476.2170826416047,
+          "mae": 322.67757027593206
+        },
+        "Bearing2_1": {
+          "rmse": 134.4807886552706,
+          "mae": 107.87810536035826
+        },
+        "Bearing2_2": {
+          "rmse": 518.0930776938974,
+          "mae": 282.32450731131604
+        },
+        "Bearing2_3": {
+          "rmse": 118.59430884613234,
+          "mae": 99.05664048689567
+        },
+        "Bearing3_1": {
+          "rmse": 817.941138913808,
+          "mae": 721.287788473082
+        },
+        "Bearing3_2": {
+          "rmse": 393.63060825179014,
+          "mae": 327.7719003629447
+        },
+        "Bearing3_3": {
+          "rmse": 380.3875779251664,
+          "mae": 331.09555334628027
+        }
+      }
+    },
+    "raw_half_120": {
+      "overall": {
+        "rmse": 580.3557044421929,
+        "mae": 420.2289827412138
+      },
+      "near_failure": {
+        "rmse": 214.52142465905868,
+        "mae": 104.64412345078627
+      },
+      "bearings": {
+        "Bearing1_1": {
+          "rmse": 66.22863283938011,
+          "mae": 50.5704239892459
+        },
+        "Bearing1_2": {
+          "rmse": 127.72388691685892,
+          "mae": 80.1940920671332
+        },
+        "Bearing1_3": {
+          "rmse": 514.3456208450501,
+          "mae": 374.082776338527
+        },
+        "Bearing2_1": {
+          "rmse": 133.81631639403247,
+          "mae": 107.33243452722085
+        },
+        "Bearing2_2": {
+          "rmse": 526.8574337716556,
+          "mae": 295.98940243710587
+        },
+        "Bearing2_3": {
+          "rmse": 122.296701831816,
+          "mae": 99.00628417075261
+        },
+        "Bearing3_1": {
+          "rmse": 884.8954140514387,
+          "mae": 791.3887563678554
+        },
+        "Bearing3_2": {
+          "rmse": 300.53904457424915,
+          "mae": 244.39257981931382
+        },
+        "Bearing3_3": {
+          "rmse": 364.3280226739944,
+          "mae": 283.397049871612
+        }
+      }
+    },
+    "ridge_half_120": {
+      "overall": {
+        "rmse": 576.863399956711,
+        "mae": 412.57377399347985
+      },
+      "near_failure": {
+        "rmse": 241.4216195759428,
+        "mae": 125.58930886705289
+      },
+      "bearings": {
+        "Bearing1_1": {
+          "rmse": 87.11261454941038,
+          "mae": 71.2884938538153
+        },
+        "Bearing1_2": {
+          "rmse": 172.8320142751113,
+          "mae": 116.54378908760062
+        },
+        "Bearing1_3": {
+          "rmse": 518.8774341143559,
+          "mae": 380.34833040549705
+        },
+        "Bearing2_1": {
+          "rmse": 184.12901631121147,
+          "mae": 149.31290159092086
+        },
+        "Bearing2_2": {
+          "rmse": 550.0623430770538,
+          "mae": 321.3938922539938
+        },
+        "Bearing2_3": {
+          "rmse": 132.59809915733862,
+          "mae": 102.5898135582804
+        },
+        "Bearing3_1": {
+          "rmse": 885.151705462565,
+          "mae": 794.5334360546672
+        },
+        "Bearing3_2": {
+          "rmse": 258.0278680600562,
+          "mae": 198.39427752129262
+        },
+        "Bearing3_3": {
+          "rmse": 409.9472692836839,
+          "mae": 329.20837835705817
+        }
+      }
+    }
+  },
+  "screen_checks": {
+    "physical_half_120": {
+      "rmse_improves": true,
+      "mae_improves": true,
+      "near_failure_mae_guard": true,
+      "worst_bearing_not_worse": true,
+      "per_bearing_limit": true
+    },
+    "physical_full_200": {
+      "rmse_improves": true,
+      "mae_improves": true,
+      "near_failure_mae_guard": true,
+      "worst_bearing_not_worse": true,
+      "per_bearing_limit": false
+    },
+    "raw_half_120": {
+      "rmse_improves": true,
+      "mae_improves": true,
+      "near_failure_mae_guard": true,
+      "worst_bearing_not_worse": true,
+      "per_bearing_limit": true
+    },
+    "ridge_half_120": {
+      "rmse_improves": true,
+      "mae_improves": true,
+      "near_failure_mae_guard": true,
+      "worst_bearing_not_worse": true,
+      "per_bearing_limit": false
+    }
+  },
+  "screen_winner": "physical_half_120",
+  "confirmation": {
+    "control": {
+      "overall": {
+        "rmse": 661.3654448239816,
+        "mae": 459.9118414465864
+      },
+      "near_failure": {
+        "rmse": 245.07622911457904,
+        "mae": 127.35784137400418
+      },
+      "bearings": {
+        "Bearing1_1": {
+          "rmse": 120.39805864627832,
+          "mae": 87.83059535911777
+        },
+        "Bearing1_2": {
+          "rmse": 163.18524978617265,
+          "mae": 106.36049254318695
+        },
+        "Bearing1_3": {
+          "rmse": 547.1748980648845,
+          "mae": 401.0453144923346
+        },
+        "Bearing2_1": {
+          "rmse": 162.9931078992916,
+          "mae": 131.50667498236615
+        },
+        "Bearing2_2": {
+          "rmse": 564.6621459629805,
+          "mae": 333.98868334754894
+        },
+        "Bearing2_3": {
+          "rmse": 124.98296833813212,
+          "mae": 92.61246242764888
+        },
+        "Bearing3_1": {
+          "rmse": 1035.87547630552,
+          "mae": 922.6561595159893
+        },
+        "Bearing3_2": {
+          "rmse": 249.66182743466382,
+          "mae": 200.86356886388174
+        },
+        "Bearing3_3": {
+          "rmse": 436.8427707236559,
+          "mae": 355.9205072477587
+        }
+      }
+    },
+    "physical_half_120": {
+      "overall": {
+        "rmse": 603.1098610978443,
+        "mae": 423.10572563170666
+      },
+      "near_failure": {
+        "rmse": 212.1406035647368,
+        "mae": 108.59299593609175
+      },
+      "bearings": {
+        "Bearing1_1": {
+          "rmse": 86.99253443927645,
+          "mae": 59.269111772014526
+        },
+        "Bearing1_2": {
+          "rmse": 128.8222296633371,
+          "mae": 86.05017237861935
+        },
+        "Bearing1_3": {
+          "rmse": 510.30351578084554,
+          "mae": 363.86222983258995
+        },
+        "Bearing2_1": {
+          "rmse": 154.95638766610608,
+          "mae": 126.09798193526022
+        },
+        "Bearing2_2": {
+          "rmse": 525.1505776674865,
+          "mae": 300.5035749018833
+        },
+        "Bearing2_3": {
+          "rmse": 101.15447318891987,
+          "mae": 75.8904640067525
+        },
+        "Bearing3_1": {
+          "rmse": 932.4541567615789,
+          "mae": 814.0609727198175
+        },
+        "Bearing3_2": {
+          "rmse": 276.33833031049676,
+          "mae": 226.2621003998434
+        },
+        "Bearing3_3": {
+          "rmse": 381.9367501866365,
+          "mae": 310.1436616220369
+        }
+      }
+    }
+  },
+  "confirmation_checks": {
+    "rmse_improves": true,
+    "mae_improves": true,
+    "near_failure_mae_guard": true,
+    "worst_bearing_not_worse": true,
+    "per_bearing_limit": false
+  }
+}

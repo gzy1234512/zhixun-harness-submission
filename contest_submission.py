@@ -255,14 +255,15 @@ def decision(rnd, evidence, actions):
          "If that list is empty, use hold. Give a brief reason of at most 100 characters."},
         {"role": "user", "content": json_text(evidence)},
     ]
-    if evidence.get("implementation") == "official-ab-20261130-v1":
-        messages[0]["content"] += (" baseline_1_epoch, baseline_2_epochs and baseline_4_epochs run the official "
-                                    "CPU MLP/Adam continuation for 1, 2 or 4 epochs. B predicts RUL in minutes.")
-    else:
-        messages[0]["content"] += (" A actions: decay_pair and ratio_ensemble correct ethanol/acetaldehyde; "
+    messages[0]["content"] += (" A actions: decay_pair and ratio_ensemble correct ethanol/acetaldehyde; "
                                 "toluene_check adds a toluene/acetone verifier; decay_triad is a three-class variant; "
                                 "adam_small and adam_tiny continue the native model at reduced learning rates.")
-    if evidence["dataset"] == "A" and not evidence.get("implementation"):
+    if evidence["dataset"] == "A":
+        messages[0]["content"] += " drift_blend adds a regularized classifier trained with simulated sensor drift."
+        messages[0]["content"] += (" drift_kernel adds a six-class signed-log RBF head after ratio_ensemble; "
+            "its 35% score blend changes a class only when the contrast classifier supports that change. "
+            "It fits its own contrast guard if drift_blend was not accepted. Prioritize an untried "
+            "drift_kernel after trying drift_blend, even if drift_blend was rejected. Avoid duplicate refits.")
         messages[0]["content"] += (" classification is diagnostic public validation replay, not an official score. "
                                     "You may reject an eligible child because of per-class deterioration or weak support. "
                                     "In reason cite a per-class F1, recall, support, McNemar fact, or the failure. "
@@ -286,13 +287,6 @@ def decision(rnd, evidence, actions):
 
 
 def train(rnd):
-    if rnd.dataset_key in ("A", "B"):
-        from contest_engine.official_ab import train_baseline
-        return train_baseline(rnd)
-    return train_extensions(rnd)
-
-
-def train_extensions(rnd):
     start, cpu_start = monotonic(), process_time()
     dataset = rnd.dataset_key
     if rnd.task.get("task") != DATASETS[dataset]:
@@ -323,6 +317,17 @@ def train_extensions(rnd):
         else:
             choices = remaining_actions(available_actions(parent), state, parent_key, train_hash, evaluation_context)
         action, action_resolution = resolve_action(choices, state, policy_context)
+        if dataset == "B":
+            from contest_engine.b_correction import ACTION as b_correction_action
+            attempted_correction = any(entry["action"] == b_correction_action and entry.get("stage") == rnd.stage_id
+                                       for entry in state["attempts"])
+            if attempted_correction:
+                choices = [item for item in choices if item != b_correction_action]
+                action, action_resolution = resolve_action(choices, state, policy_context)
+            elif b_correction_action in available_actions(parent):
+                if b_correction_action not in choices:
+                    choices.insert(0, b_correction_action)
+                action = b_correction_action
         phase = {"dataset": dataset, "round": rnd.round_index, "stage": rnd.stage_id,
                  "parent_artifact_id": rnd.parent.artifact_id, "parent_checkpoint_sha256": rnd.parent.checkpoint_sha256,
                  "train_sha256": train_hash, "parent_files_sha256": parent_key, "action": action}
@@ -412,6 +417,28 @@ def train_extensions(rnd):
             from contest_engine.c_rul import acceptance_guard
             phase["c_risk_guard"] = acceptance_guard(anchor_metrics, child_metrics)
             eligible = eligible and phase["c_risk_guard"]["passed"]
+        if dataset == "B" and action == b_correction_action:
+            gain_ok = gain is not None and gain >= max(1., anchor_metrics[metric] * .002)
+            mae_ok = ("mae" in anchor_metrics and "mae" in child_metrics and child_metrics["mae"] <= anchor_metrics["mae"])
+            near = {"rows": 0, "status": "not_measured"}
+            near_ok = False
+            if eligible and gain_ok and mae_ok:
+                try:
+                    vx, vy = source_rows(rnd.data.validation_rows(), parent.native)
+                    mask = vy <= 60
+                    near["rows"] = int(mask.sum())
+                    if near["rows"]:
+                        old_mae = float(np.mean(np.abs(parent.predict(vx[mask]) - vy[mask])))
+                        new_mae = float(np.mean(np.abs(child.predict(vx[mask]) - vy[mask])))
+                        near.update(status="measured_public", parent_mae=old_mae, child_mae=new_mae)
+                        near_ok = bool(np.isfinite(old_mae) and np.isfinite(new_mae) and new_mae <= old_mae * 1.03)
+                    else:
+                        near.update(status="no_near_failure_rows")
+                        near_ok = True
+                except (OSError, ValueError, ArithmeticError, TypeError, KeyError) as exc:
+                    near.update(status="unavailable", error=type(exc).__name__)
+            eligible = eligible and gain_ok and mae_ok and near_ok
+            phase["b_correction_guard"] = {"gain_ok": gain_ok, "mae_ok": mae_ok, "near_failure_ok": near_ok, "near_failure": near}
         facts = {"dataset": dataset, "round": rnd.round_index, "metric": metric,
                  "direction": "maximize" if dataset == "A" else "minimize", "action": action,
                  "paired_parent": anchor_metrics, "child": child_metrics, "positive_is_better_gain": gain,
@@ -424,6 +451,8 @@ def train_extensions(rnd):
             facts.update(classification=classification, duplicate=duplicate,
                          policy_context=policy_context, state_migration=state_migration,
                          action_resolution=action_resolution)
+        if dataset == "B" and action == b_correction_action:
+            facts["b_correction_guard"] = phase["b_correction_guard"]
         if dataset == "C":
             facts["c_risk_guard"] = phase["c_risk_guard"]
             facts.update(policy_context=policy_context, state_migration=state_migration,
@@ -476,6 +505,8 @@ def train_extensions(rnd):
                 attempt.update(duplicate=duplicate, evaluation_context=evaluation_context,
                                candidate_files_sha256=candidate_key,
                                action_resolution=action_resolution)
+            if dataset == "B":
+                attempt["stage"] = rnd.stage_id
             if dataset == "C":
                 attempt.update(context=measurement_context,
                                completed=error is None and gain is not None
@@ -515,11 +546,6 @@ def train_extensions(rnd):
 
 @lru_cache(maxsize=1)
 def predictor(path, extension, dataset):
-    if dataset in ("A", "B"):
-        if extension is not None:
-            raise ValueError("official A/B runtime requires a native baseline checkpoint")
-        from contest_engine.official_ab import load_baseline
-        return load_baseline(path, dataset)
     return load(path, extension, dataset=dataset)
 
 

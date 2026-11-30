@@ -1,0 +1,10 @@
+{
+  "branch": "submission/v3-b-vibration-20261130",
+  "base_commit": "41ce367b7533d105f79f50413f15d4bfeaf7f1cf",
+  "source_zip_sha256": "d87e2ab42fb61f79bfd48c8b7215869b9914ceab2105b0e7af30935748e90422",
+  "documents": [
+    "docs/work-submission-v3-b-vibration-2026-11-30.md",
+    "docs/experiment-v3-b-vibration-2026-11-30.md"
+  ],
+  "runtime_matches_delivered_source": true
+}

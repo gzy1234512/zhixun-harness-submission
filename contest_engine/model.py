@@ -26,8 +26,8 @@ ACETALDEHYDE = CLASSES.index("Acetaldehyde")
 ACETONE = CLASSES.index("Acetone")
 TOLUENE = CLASSES.index("Toluene")
 ACTIONS = {
-    "A": ("decay_pair", "ratio_ensemble", "adam_small", "adam_tiny", "toluene_check", "decay_triad"),
-    "B": ("residual", "residual_light", "adam_small", "adam_tiny"),
+    "A": ("decay_pair", "ratio_ensemble", "drift_blend", "drift_kernel", "adam_small", "adam_tiny", "toluene_check", "decay_triad"),
+    "B": ("residual", "b_vibration_correction", "residual_light", "adam_small", "adam_tiny"),
     "C": ("c_bounded", "c_native_small", "c_bounded_narrow", "c_bounded_shrink"),
 }
 
@@ -141,9 +141,15 @@ def has_ratio_ensemble(extension):
 
 def available_actions(model):
     actions = ACTIONS[model.dataset]
+    if model.dataset == "B":
+        from .b_correction import ACTION, available
+        if not available(model.extension):
+            actions = tuple(action for action in actions if action != ACTION)
     if model.dataset == "A":
         if has_ratio_ensemble(model.extension):
             actions = tuple(action for action in actions if action != "decay_pair")
+        else:
+            actions = tuple(action for action in actions if action not in ("drift_blend", "drift_kernel"))
         if not has_decay_pair(model.extension):
             actions = tuple(action for action in actions if action != "toluene_check")
     return actions
@@ -175,6 +181,9 @@ class Predictor:
         if self.extension is None:
             return self.native.predict(x)
         side = self.extension
+        if self.dataset == "B" and str(side.get("kind", "")) == "b.rul.vibration.v1":
+            from .b_correction import predict
+            return predict(self.native, x, side)
         if self.dataset == "C" and str(side.get("kind", "")) == "c.rul.regime.v1":
             from .c_rul import predict
             return predict(self.native, x, side)
@@ -199,6 +208,12 @@ class Predictor:
             changed = np.flatnonzero(chosen != labels)
             scores[changed, chosen[changed]], scores[changed, labels[changed]] = (
                 scores[changed, labels[changed]], scores[changed, chosen[changed]].copy())
+            if "drift_weights" in side:
+                from .a_drift import DRIFT_WEIGHT, probabilities
+                scores = (1 - DRIFT_WEIGHT) * scores + DRIFT_WEIGHT * probabilities(x, side)
+            if "kernel_support" in side:
+                from .a_kernel import blend
+                scores = blend(x, scores, side)
             return scores
         hidden, logits = self.native.forward(self.native.normalized(x))
         residual = tree_output(np.column_stack((x, hidden)), side)
@@ -285,6 +300,9 @@ def fit_residual(native, x, y, light):
 def train_action(parent, action, x, y):
     native = parent.native
     before = native.meta["steps"]
+    if parent.dataset == "B" and action == "b_vibration_correction":
+        from .b_correction import fit_correction
+        return fit_correction(parent, x, y)
     if parent.dataset == "C" and action.startswith("c_bounded"):
         from .c_rul import train_bounded
         side, recipe = train_bounded(parent, x, y, action)
@@ -315,7 +333,8 @@ def train_action(parent, action, x, y):
         references, means, gap = select_references(x)
         side = fit_ratio_ensemble(x, y, ETHANOL, ACETALDEHYDE, references)
         if parent.extension is not None:
-            side.update({key: value for key, value in parent.extension.items() if key.startswith("toluene_")})
+            side.update({key: value for key, value in parent.extension.items()
+                         if key.startswith(("toluene_", "drift_", "kernel_"))})
         support = int(sum(len(side[f"ref{index}_support"]) for index in range(len(references))))
         recipe = {"epochs": 0, "solver_fits": len(references), "gate": [ETHANOL, ACETALDEHYDE],
                   "references": [int(item) for item in references],
@@ -323,6 +342,35 @@ def train_action(parent, action, x, y):
                   "reference_gap": round(gap, 4), "support": support,
                   "preserved_toluene": "toluene_support" in side}
         return Predictor(parent.dataset, native, side), recipe
+    if action == "drift_blend" and parent.dataset == "A":
+        from .a_drift import AUGMENTED_COPIES, DRIFT_WEIGHT, REGULARIZATION_C, fit
+        if not has_ratio_ensemble(parent.extension):
+            raise ValueError("drift_blend requires a mounted ratio ensemble")
+        drift = fit(x, y, len(native.meta["classes"]))
+        side = {**parent.extension, **drift}
+        return Predictor("A", native, side), {
+            "epochs": 0, "solver_fits": 1, "drift_weight": DRIFT_WEIGHT,
+            "augmented_copies": AUGMENTED_COPIES, "regularization_c": REGULARIZATION_C,
+            "drift_features": len(drift["drift_center"]),
+        }
+    if action == "drift_kernel" and parent.dataset == "A":
+        from .a_kernel import DEFAULT_CONFIG, fit
+        if not has_ratio_ensemble(parent.extension):
+            raise ValueError("drift_kernel requires a mounted ratio ensemble")
+        side = dict(parent.extension)
+        fits = 6
+        if "drift_weights" not in side:
+            from .a_drift import fit as fit_drift
+            side.update(fit_drift(x, y, len(native.meta["classes"])))
+            fits += 1
+        config = dict(DEFAULT_CONFIG)
+        weight = config.pop("weight")
+        kernel = fit(x, y, len(native.meta["classes"]), **config)
+        side = {**side, **kernel, "kernel_weight": np.array(weight),
+                "kernel_guard": np.array("contrast_pair_agreement")}
+        return Predictor("A", native, side), {"epochs": 0, "solver_fits": fits,
+            "kernel_config": {**config, "weight": weight}, "guard": "contrast_pair_agreement",
+            "support": len(kernel["kernel_support"]), "features": len(kernel["kernel_center"])}
     if action == "toluene_check" and parent.dataset == "A":
         if not has_decay_pair(parent.extension):
             raise ValueError("toluene_check requires a mounted decay_pair model")

@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "scope": "WSL SDK replay of the same public data with synthetic gateway and simulated stage identifiers",
+  "published_stage2_stage3_data_used": false,
+  "container_tested": false,
+  "paid_requests": 0,
+  "baseline": {
+    "rmse": 635.5721125363481,
+    "mae": 519.9089966690503
+  },
+  "final": {
+    "rmse": 623.9492811419105,
+    "mae": 512.4211461260866
+  },
+  "rounds": [
+    {
+      "dataset": "B",
+      "round": 1,
+      "stage": "public-stage-a",
+      "parent_artifact_id": "local-final2-b-parent",
+      "parent_checkpoint_sha256": "sha256:5dafe15ca5b207e6bf5e45d66d009b0e71bd194b5652b548cce2a0c1815af2c3",
+      "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+      "parent_files_sha256": [
+        "sha256:5dafe15ca5b207e6bf5e45d66d009b0e71bd194b5652b548cce2a0c1815af2c3",
+        "sha256:21ed2b037b74f4a51dfac38e576d93271bb5de4845ab7e7ef0500882f82b97c0"
+      ],
+      "action": "b_vibration_correction",
+      "train_rows": 7032,
+      "changed_native_sha256": "sha256:5dafe15ca5b207e6bf5e45d66d009b0e71bd194b5652b548cce2a0c1815af2c3",
+      "b_correction_guard": {
+        "gain_ok": true,
+        "mae_ok": true,
+        "near_failure_ok": true,
+        "near_failure": {
+          "rows": 164,
+          "status": "measured_public",
+          "parent_mae": 223.62751823475512,
+          "child_mae": 209.87684652849813
+        }
+      },
+      "recipe": {
+        "epochs": 0,
+        "solver_fits": 1,
+        "trees": 120,
+        "blend": 0.35,
+        "max_change_minutes": 90.0
+      },
+      "model_name": "Qwen/Qwen3.8-27B",
+      "eligible_child": true,
+      "measurement_ids": [
+        "local-B-1-m1",
+        "local-B-1-m2"
+      ],
+      "paired_parent": {
+        "rmse": 635.5721125363481,
+        "mae": 519.9089966690503
+      },
+      "measured_child": {
+        "rmse": 623.9492811419105,
+        "mae": 512.4211461260866
+      },
+      "positive_is_better_gain": 11.622831394437526,
+      "error": null,
+      "selection": "kept_parent",
+      "proposal": {
+        "selection": "parent",
+        "next_action": "hold",
+        "reason": "Synthetic reply for SDK contract replay."
+      },
+      "gateway_token_usage": {},
+      "selected_artifact_id": "local-final2-b-parent",
+      "cpu_seconds": 2.205726862,
+      "participant_wall_seconds": 4.654144512000002
+    },
+    {
+      "dataset": "B",
+      "round": 2,
+      "stage": "public-stage-a",
+      "parent_artifact_id": "local-final2-b-parent",
+      "parent_checkpoint_sha256": "sha256:5dafe15ca5b207e6bf5e45d66d009b0e71bd194b5652b548cce2a0c1815af2c3",
+      "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+      "parent_files_sha256": [
+        "sha256:5dafe15ca5b207e6bf5e45d66d009b0e71bd194b5652b548cce2a0c1815af2c3",
+        "sha256:21ed2b037b74f4a51dfac38e576d93271bb5de4845ab7e7ef0500882f82b97c0"
+      ],
+      "action": "hold",
+      "recipe": {},
+      "model_name": "Qwen/Qwen3.8-27B",
+      "eligible_child": false,
+      "measurement_ids": [],
+      "paired_parent": {},
+      "measured_child": {},
+      "positive_is_better_gain": null,
+      "error": "hold_by_policy",
+      "selection": "held",
+      "proposal": {
+        "selection": "parent",
+        "next_action": "hold",
+        "reason": "Synthetic reply for SDK contract replay."
+      },
+      "gateway_token_usage": {},
+      "selected_artifact_id": "local-final2-b-parent",
+      "cpu_seconds": 0.021595823999999986,
+      "participant_wall_seconds": 0.1334063179999987
+    },
+    {
+      "dataset": "B",
+      "round": 3,
+      "stage": "public-stage-b",
+      "parent_artifact_id": "local-final2-b-parent",
+      "parent_checkpoint_sha256": "sha256:5dafe15ca5b207e6bf5e45d66d009b0e71bd194b5652b548cce2a0c1815af2c3",
+      "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+      "parent_files_sha256": [
+        "sha256:5dafe15ca5b207e6bf5e45d66d009b0e71bd194b5652b548cce2a0c1815af2c3",
+        "sha256:21ed2b037b74f4a51dfac38e576d93271bb5de4845ab7e7ef0500882f82b97c0"
+      ],
+      "action": "b_vibration_correction",
+      "train_rows": 7032,
+      "changed_native_sha256": "sha256:5dafe15ca5b207e6bf5e45d66d009b0e71bd194b5652b548cce2a0c1815af2c3",
+      "b_correction_guard": {
+        "gain_ok": true,
+        "mae_ok": true,
+        "near_failure_ok": true,
+        "near_failure": {
+          "rows": 164,
+          "status": "measured_public",
+          "parent_mae": 223.62751823475512,
+          "child_mae": 209.87684652849813
+        }
+      },
+      "recipe": {
+        "epochs": 0,
+        "solver_fits": 1,
+        "trees": 120,
+        "blend": 0.35,
+        "max_change_minutes": 90.0
+      },
+      "model_name": "Qwen/Qwen3.8-27B",
+      "eligible_child": true,
+      "measurement_ids": [
+        "local-B-3-m1",
+        "local-B-3-m2"
+      ],
+      "paired_parent": {
+        "rmse": 635.5721125363481,
+        "mae": 519.9089966690503
+      },
+      "measured_child": {
+        "rmse": 623.9492811419105,
+        "mae": 512.4211461260866
+      },
+      "positive_is_better_gain": 11.622831394437526,
+      "error": null,
+      "selection": "accepted",
+      "proposal": {
+        "selection": "child",
+        "next_action": "hold",
+        "reason": "Synthetic reply for SDK contract replay."
+      },
+      "gateway_token_usage": {},
+      "selected_artifact_id": "local-B-3-m2",
+      "cpu_seconds": 1.989079618,
+      "participant_wall_seconds": 2.741802413000002
+    }
+  ]
+}
