@@ -1,0 +1,16 @@
+{
+  "config": {
+    "c": 32.0,
+    "copies": 0,
+    "gamma_factor": 1.0,
+    "view": "signed_log",
+    "weight": 0.35
+  },
+  "development_cv_original": 0.9491213119590598,
+  "development_cv_candidate": 0.9675904934911991,
+  "selection_basis": "development-only comparison: pair agreement maximized synthetic stress F1 among two agreeing guards with identical clean CV",
+  "holdout_prior_evaluations": 2,
+  "guard": "contrast_pair_agreement",
+  "development_stress_original": 0.7668472777630209,
+  "development_stress_candidate": 0.813909536570804
+}

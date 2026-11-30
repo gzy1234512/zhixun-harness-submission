@@ -1,0 +1,5 @@
+B 1/4 accepted rmse=658.982174 paired=True
+B 2/4 accepted rmse=651.076955 paired=True
+B 3/4 kept_parent rmse=651.076955 paired=True
+B 4/4 kept_parent rmse=651.076955 paired=True
+{"run_id": "contest-104-v3-b-vibration-1130", "passed": true, "paid_request_count": 0, "paid_charged_upper_cny": 0}

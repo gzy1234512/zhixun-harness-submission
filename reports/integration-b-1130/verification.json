@@ -1,0 +1,74 @@
+{
+  "version": "v3 + B vibration correction",
+  "date": "2026-11-30",
+  "passed": true,
+  "image": "zhixun-harness:v3-b-vibration-1130",
+  "image_id": "sha256:0b884f75c2cdcb0a469d39142f30b6ee7752b459be251d06a6af987b718cb62c",
+  "platform": "linux/amd64",
+  "sdk": "1.0.4",
+  "model_access": "host_gateway_rpc",
+  "runtime_files_changed": [
+    "contest_submission.py",
+    "contest_engine/model.py",
+    "contest_engine/b_correction.py"
+  ],
+  "A_C_source_unchanged": true,
+  "A_C_container_public_results_match_original_v3": {
+    "A": {
+      "same_inputs": true,
+      "same_baseline": true,
+      "same_final_metrics": true,
+      "metrics": {
+        "macro_f1": 0.8806219018289454,
+        "accuracy": 0.9445337620578779,
+        "acetaldehyde_tp": 105,
+        "acetaldehyde_n": 109
+      }
+    },
+    "C": {
+      "same_inputs": true,
+      "same_baseline": true,
+      "same_final_metrics": true,
+      "metrics": {
+        "rmse": 47.66136008399762,
+        "mae": 33.91351379760582,
+        "nasa_score": 1718228347.9495432
+      }
+    }
+  },
+  "original_v3_archives_unchanged": true,
+  "B_module_matches_supplied_zip": true,
+  "image_source_matches": true,
+  "project_tests": 46,
+  "sdk_tests": 18,
+  "B_new_tests": 7,
+  "B_container_rounds": 4,
+  "A_C_container_rounds_per_image": 1,
+  "paid_requests": 0,
+  "gateway": "local synthetic fixture",
+  "B_correction_paired_public": {
+    "parent": {
+      "rmse": 658.9821735149768,
+      "mae": 538.3478496415399
+    },
+    "child": {
+      "rmse": 651.076955004872,
+      "mae": 533.1944548232057
+    },
+    "guard": {
+      "gain_ok": true,
+      "mae_ok": true,
+      "near_failure_ok": true,
+      "near_failure": {
+        "rows": 164,
+        "status": "measured_public",
+        "parent_mae": 220.51086888612872,
+        "child_mae": 210.17019828915798
+      }
+    },
+    "validation_rows": 1679
+  },
+  "tar_reloaded_and_describe_passed": true,
+  "platform_submission_performed": false,
+  "scope": "Local public validation and fixture gateway. Hidden platform results remain to be measured by the user."
+}

@@ -1,0 +1,44 @@
+{
+  "folds": [
+    {
+      "False/none": 0.9892023685127134,
+      "False/argmax_agreement": 0.9758953856405131,
+      "False/pair_agreement": 0.9758953856405131,
+      "False/original": 0.9507102004553278,
+      "True/none": 0.7616569200779727,
+      "True/argmax_agreement": 0.8082298136645963,
+      "True/pair_agreement": 0.8362270125441481,
+      "True/original": 0.7140151515151514
+    },
+    {
+      "False/none": 0.976733644690634,
+      "False/argmax_agreement": 0.9520612800182692,
+      "False/pair_agreement": 0.9520612800182692,
+      "False/original": 0.9640852974186308,
+      "True/none": 0.8580246913580246,
+      "True/argmax_agreement": 0.83656220322887,
+      "True/pair_agreement": 0.83656220322887,
+      "True/original": 0.83656220322887
+    },
+    {
+      "False/none": 0.9748148148148149,
+      "False/argmax_agreement": 0.9748148148148149,
+      "False/pair_agreement": 0.9748148148148149,
+      "False/original": 0.9325684380032205,
+      "True/none": 0.739084073820916,
+      "True/argmax_agreement": 0.7689393939393939,
+      "True/pair_agreement": 0.7689393939393939,
+      "True/original": 0.7499644785450412
+    }
+  ],
+  "averages": {
+    "False/none": 0.9802502760060542,
+    "False/argmax_agreement": 0.9675904934911991,
+    "False/pair_agreement": 0.9675904934911991,
+    "False/original": 0.9491213119590598,
+    "True/none": 0.7862552284189711,
+    "True/argmax_agreement": 0.8045771369442868,
+    "True/pair_agreement": 0.813909536570804,
+    "True/original": 0.7668472777630209
+  }
+}

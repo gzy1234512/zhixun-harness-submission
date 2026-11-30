@@ -1,0 +1,13 @@
+{
+  "config": {
+    "c": 32.0,
+    "copies": 0,
+    "gamma_factor": 1.0,
+    "view": "signed_log",
+    "weight": 0.35
+  },
+  "development_cv_original": 0.9491213119590598,
+  "development_cv_candidate": 0.9802502760060542,
+  "selection_basis": "development-only 3-fold Macro-F1; expanded views after first failed validation",
+  "holdout_prior_evaluations": 1
+}

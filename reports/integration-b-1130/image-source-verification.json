@@ -1,0 +1,22 @@
+{
+  "changed_runtime_files": [
+    "contest_submission.py",
+    "contest_engine/model.py"
+  ],
+  "new_runtime_files": [
+    "contest_engine/b_correction.py"
+  ],
+  "all_image_python_matches_source": true,
+  "A_C_image_modules_unchanged": true,
+  "image_python_sha256": {
+    "contest_submission.py": "3707c62feb19c84f73b757694e9957cbcb485d57d31f99b869c1bd0964051f71",
+    "harness.py": "6ef17e7dfd73558daf8464f7be8b1e963ccf103c76638c623911ec5c334c93f5",
+    "contest_engine/c_rul.py": "3f79dbec8a78ce4d8aaa7f48e6fc202a36199370d6e56d40faadae2e9335f4bd",
+    "contest_engine/model.py": "6199e21d6ec6964fb102147ce2023b6f255d12371a640fb21a81484157c18bc9",
+    "contest_engine/a_drift.py": "fba4320f0f35fac88af32a7cb1879e4e18619ea63eb54eb551a56c95d312fea5",
+    "contest_engine/b_correction.py": "74e06dc32ff4f8b4cfb104e8f0df96ea4fa8f6636c2ab29c06abf0d4ef33df3f",
+    "contest_engine/a_kernel.py": "0cb659d05e4791ce4921ad751fe6926d02778f1485ff820b72339877fb06a0d3",
+    "contest_engine/reference/data.py": "6099e312829ac3aaf48209ec1f618532c4a8552fedf73f09cf31c8876261db65",
+    "contest_engine/reference/model.py": "325026d80747eb36f39c8df1be02b640ae21b3cd082827c66aacbdf273dd61c5"
+  }
+}

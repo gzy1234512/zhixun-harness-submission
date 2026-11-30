@@ -1,0 +1,1349 @@
+{
+  "image_id": "sha256:0b884f75c2cdcb0a469d39142f30b6ee7752b459be251d06a6af987b718cb62c",
+  "mode": "fixture",
+  "run_id": "contest-104-v3-b-vibration-1130",
+  "tasks": "B",
+  "rounds": 4,
+  "local_host_sha256": "sha256:28d6a5ed18fc7d4a4b3576acbd918aaf68de84046609e0180f63dff376dc912a",
+  "model": "Qwen/Qwen3.8-27B",
+  "memory_gib": 4,
+  "cpus": 2,
+  "passed": true,
+  "describe": {
+    "protocol": "contest.harness.workspace.v2",
+    "model_access": "host_gateway_rpc",
+    "sdk": "contest_harness",
+    "sdk_version": "1.0.4",
+    "tasks": [
+      "classification",
+      "regression"
+    ]
+  },
+  "runs": {
+    "B": {
+      "baseline": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "final": {
+        "rmse": 651.076955004872,
+        "mae": 533.1944548232057
+      },
+      "final_artifact": {
+        "artifact_id": "local-B-2-m2",
+        "artifact": {
+          "checkpoint_paths": [
+            "checkpoint.npz",
+            "extension.npz"
+          ],
+          "code_paths": [],
+          "predict_argv": [
+            "python3",
+            "/app/harness.py",
+            "predict"
+          ]
+        },
+        "files": [
+          {
+            "path": "checkpoint.npz",
+            "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "size_bytes": 36600
+          },
+          {
+            "path": "extension.npz",
+            "sha256": "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f",
+            "size_bytes": 57967
+          }
+        ]
+      },
+      "rounds": [
+        {
+          "selected_artifact_id": "local-B-1-m2",
+          "hypothesis": "Bounded source-only update may improve the current stage against the inherited model.",
+          "change_summary": "Tested residual from the mounted parent on this round's authorized training projection.",
+          "reason": "accepted; model call fixture-B-1; valid decision=True; paired rmse gain=22.177659089334497; positive means improvement; eligible=True; failure=None.",
+          "configuration": {
+            "dataset": "B",
+            "round": 1,
+            "stage": "public-replay",
+            "parent_artifact_id": "baseline-B",
+            "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+            "parent_files_sha256": [
+              "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+              null
+            ],
+            "action": "residual",
+            "train_rows": 7032,
+            "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "recipe": {
+              "epochs": 0,
+              "solver_fits": 1,
+              "trees": 36,
+              "strength": 0.9,
+              "depth": 5
+            },
+            "model_name": "Qwen/Qwen3.8-27B",
+            "eligible_child": true,
+            "measurement_ids": [
+              "local-B-1-m1",
+              "local-B-1-m2"
+            ],
+            "paired_parent": {
+              "rmse": 681.1598326043113,
+              "mae": 563.1058414514887
+            },
+            "measured_child": {
+              "rmse": 658.9821735149768,
+              "mae": 538.3478496415399
+            },
+            "positive_is_better_gain": 22.177659089334497,
+            "error": null,
+            "selection": "accepted",
+            "proposal": {
+              "selection": "child",
+              "next_action": "b_vibration_correction",
+              "reason": "valid local fixture policy (conservative)"
+            },
+            "gateway_token_usage": {},
+            "selected_artifact_id": "local-B-1-m2",
+            "cpu_seconds": 1.20925665,
+            "participant_wall_seconds": 2.3978257669987215
+          },
+          "history_ids": [],
+          "model_call_ids": [
+            "fixture-B-1"
+          ],
+          "seed": 42,
+          "id": "history-B-1",
+          "trace": [
+            "history_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "model_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "state_request",
+            "round_complete"
+          ],
+          "measurements": [
+            {
+              "artifact_id": "local-B-1-m1",
+              "metrics": {
+                "rmse": 681.1598326043113,
+                "mae": 563.1058414514887
+              },
+              "cached_identical_artifact": true,
+              "artifact": {
+                "artifact_id": "local-B-1-m1",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                    "size_bytes": 36600
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "B",
+                "round": 1,
+                "stage": "public-replay",
+                "parent_artifact_id": "baseline-B",
+                "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                "parent_files_sha256": [
+                  "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                  null
+                ],
+                "action": "residual",
+                "train_rows": 7032,
+                "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "role": "paired_parent"
+              }
+            },
+            {
+              "artifact_id": "local-B-1-m2",
+              "metrics": {
+                "rmse": 658.9821735149768,
+                "mae": 538.3478496415399
+              },
+              "cached_identical_artifact": false,
+              "artifact": {
+                "artifact_id": "local-B-1-m2",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                    "size_bytes": 36600
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785",
+                    "size_bytes": 19545
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "B",
+                "round": 1,
+                "stage": "public-replay",
+                "parent_artifact_id": "baseline-B",
+                "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                "parent_files_sha256": [
+                  "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                  null
+                ],
+                "action": "residual",
+                "train_rows": 7032,
+                "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "recipe": {
+                  "epochs": 0,
+                  "solver_fits": 1,
+                  "trees": 36,
+                  "strength": 0.9,
+                  "depth": 5
+                }
+              }
+            }
+          ],
+          "new_state_sha256": "sha256:ec4bbfc28d168bbe3aff6a1af6eaa0fce5302935f6ac3cf6e038848f2fc25dd2",
+          "parent_state_sha256": null,
+          "upload_chunks": 6,
+          "bytes_uploaded": {
+            "candidate": 92745,
+            "state": 1531
+          },
+          "qwen": {
+            "call_id": "fixture-B-1",
+            "request": {
+              "facts": {
+                "dataset": "B",
+                "round": 1,
+                "metric": "rmse",
+                "direction": "minimize",
+                "action": "residual",
+                "paired_parent": {
+                  "rmse": 681.1598326043113,
+                  "mae": 563.1058414514887
+                },
+                "child": {
+                  "rmse": 658.9821735149768,
+                  "mae": 538.3478496415399
+                },
+                "positive_is_better_gain": 22.177659089334497,
+                "eligible_child": true,
+                "failure": null,
+                "candidate_actions_for_next_round": [
+                  "residual",
+                  "b_vibration_correction",
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "next_if_parent": [
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "next_if_child": [
+                  "b_vibration_correction",
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "history_checkpoint_count": 0,
+                "recent_host_history": [],
+                "recent_attempts": []
+              }
+            },
+            "response": {
+              "choices": [
+                {
+                  "message": {
+                    "content": "{\"selection\": \"child\", \"next_action\": \"b_vibration_correction\", \"reason\": \"valid local fixture policy (conservative)\"}"
+                  }
+                }
+              ]
+            }
+          },
+          "selected": {
+            "artifact_id": "local-B-1-m2",
+            "artifact": {
+              "checkpoint_paths": [
+                "checkpoint.npz",
+                "extension.npz"
+              ],
+              "code_paths": [],
+              "predict_argv": [
+                "python3",
+                "/app/harness.py",
+                "predict"
+              ]
+            },
+            "files": [
+              {
+                "path": "checkpoint.npz",
+                "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "size_bytes": 36600
+              },
+              {
+                "path": "extension.npz",
+                "sha256": "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785",
+                "size_bytes": 19545
+              }
+            ]
+          },
+          "selected_metrics": {
+            "rmse": 658.9821735149768,
+            "mae": 538.3478496415399
+          },
+          "wall_seconds": 2.991104901999279
+        },
+        {
+          "selected_artifact_id": "local-B-2-m2",
+          "hypothesis": "Bounded source-only update may improve the current stage against the inherited model.",
+          "change_summary": "Tested b_vibration_correction from the mounted parent on this round's authorized training projection.",
+          "reason": "accepted; model call fixture-B-2; valid decision=True; paired rmse gain=7.90521851010476; positive means improvement; eligible=True; failure=None.",
+          "configuration": {
+            "dataset": "B",
+            "round": 2,
+            "stage": "public-replay",
+            "parent_artifact_id": "local-B-1-m2",
+            "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+            "parent_files_sha256": [
+              "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+              "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785"
+            ],
+            "action": "b_vibration_correction",
+            "train_rows": 7032,
+            "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "b_correction_guard": {
+              "gain_ok": true,
+              "mae_ok": true,
+              "near_failure_ok": true,
+              "near_failure": {
+                "rows": 164,
+                "status": "measured_public",
+                "parent_mae": 220.51086888612872,
+                "child_mae": 210.17019828915798
+              }
+            },
+            "recipe": {
+              "epochs": 0,
+              "solver_fits": 1,
+              "trees": 120,
+              "blend": 0.35,
+              "max_change_minutes": 90.0
+            },
+            "model_name": "Qwen/Qwen3.8-27B",
+            "eligible_child": true,
+            "measurement_ids": [
+              "local-B-2-m1",
+              "local-B-2-m2"
+            ],
+            "paired_parent": {
+              "rmse": 658.9821735149768,
+              "mae": 538.3478496415399
+            },
+            "measured_child": {
+              "rmse": 651.076955004872,
+              "mae": 533.1944548232057
+            },
+            "positive_is_better_gain": 7.90521851010476,
+            "error": null,
+            "selection": "accepted",
+            "proposal": {
+              "selection": "child",
+              "next_action": "residual",
+              "reason": "valid local fixture policy (conservative)"
+            },
+            "gateway_token_usage": {},
+            "selected_artifact_id": "local-B-2-m2",
+            "cpu_seconds": 1.54101569,
+            "participant_wall_seconds": 2.7926536130016757
+          },
+          "history_ids": [
+            "history-B-1"
+          ],
+          "model_call_ids": [
+            "fixture-B-2"
+          ],
+          "seed": 42,
+          "id": "history-B-2",
+          "trace": [
+            "history_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "model_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "state_request",
+            "round_complete"
+          ],
+          "measurements": [
+            {
+              "artifact_id": "local-B-2-m1",
+              "metrics": {
+                "rmse": 658.9821735149768,
+                "mae": 538.3478496415399
+              },
+              "cached_identical_artifact": true,
+              "artifact": {
+                "artifact_id": "local-B-2-m1",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                    "size_bytes": 36600
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785",
+                    "size_bytes": 19545
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "B",
+                "round": 2,
+                "stage": "public-replay",
+                "parent_artifact_id": "local-B-1-m2",
+                "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                "parent_files_sha256": [
+                  "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                  "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785"
+                ],
+                "action": "b_vibration_correction",
+                "train_rows": 7032,
+                "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "role": "paired_parent"
+              }
+            },
+            {
+              "artifact_id": "local-B-2-m2",
+              "metrics": {
+                "rmse": 651.076955004872,
+                "mae": 533.1944548232057
+              },
+              "cached_identical_artifact": false,
+              "artifact": {
+                "artifact_id": "local-B-2-m2",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                    "size_bytes": 36600
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f",
+                    "size_bytes": 57967
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "B",
+                "round": 2,
+                "stage": "public-replay",
+                "parent_artifact_id": "local-B-1-m2",
+                "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                "parent_files_sha256": [
+                  "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                  "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785"
+                ],
+                "action": "b_vibration_correction",
+                "train_rows": 7032,
+                "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "recipe": {
+                  "epochs": 0,
+                  "solver_fits": 1,
+                  "trees": 120,
+                  "blend": 0.35,
+                  "max_change_minutes": 90.0
+                }
+              }
+            }
+          ],
+          "new_state_sha256": "sha256:59032712acbc661623c4999ac084bb792968539cd4d416479215f0d8265ba9f2",
+          "parent_state_sha256": "sha256:ec4bbfc28d168bbe3aff6a1af6eaa0fce5302935f6ac3cf6e038848f2fc25dd2",
+          "upload_chunks": 8,
+          "bytes_uploaded": {
+            "candidate": 150712,
+            "state": 2155
+          },
+          "qwen": {
+            "call_id": "fixture-B-2",
+            "request": {
+              "facts": {
+                "dataset": "B",
+                "round": 2,
+                "metric": "rmse",
+                "direction": "minimize",
+                "action": "b_vibration_correction",
+                "paired_parent": {
+                  "rmse": 658.9821735149768,
+                  "mae": 538.3478496415399
+                },
+                "child": {
+                  "rmse": 651.076955004872,
+                  "mae": 533.1944548232057
+                },
+                "positive_is_better_gain": 7.90521851010476,
+                "eligible_child": true,
+                "failure": null,
+                "candidate_actions_for_next_round": [
+                  "residual",
+                  "b_vibration_correction",
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "next_if_parent": [
+                  "residual",
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "next_if_child": [
+                  "residual",
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "history_checkpoint_count": 1,
+                "recent_host_history": [
+                  {
+                    "id": "history-B-1",
+                    "round": 1,
+                    "action": "residual",
+                    "selection": "accepted",
+                    "positive_is_better_gain": 22.177659089334497
+                  }
+                ],
+                "recent_attempts": [
+                  {
+                    "parent": [
+                      "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                      null
+                    ],
+                    "train": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                    "action": "residual",
+                    "gain": 22.177659089334497,
+                    "decision": "accepted",
+                    "failure": null,
+                    "stage": "public-replay"
+                  }
+                ],
+                "b_correction_guard": {
+                  "gain_ok": true,
+                  "mae_ok": true,
+                  "near_failure_ok": true,
+                  "near_failure": {
+                    "rows": 164,
+                    "status": "measured_public",
+                    "parent_mae": 220.51086888612872,
+                    "child_mae": 210.17019828915798
+                  }
+                }
+              }
+            },
+            "response": {
+              "choices": [
+                {
+                  "message": {
+                    "content": "{\"selection\": \"child\", \"next_action\": \"residual\", \"reason\": \"valid local fixture policy (conservative)\"}"
+                  }
+                }
+              ]
+            }
+          },
+          "selected": {
+            "artifact_id": "local-B-2-m2",
+            "artifact": {
+              "checkpoint_paths": [
+                "checkpoint.npz",
+                "extension.npz"
+              ],
+              "code_paths": [],
+              "predict_argv": [
+                "python3",
+                "/app/harness.py",
+                "predict"
+              ]
+            },
+            "files": [
+              {
+                "path": "checkpoint.npz",
+                "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "size_bytes": 36600
+              },
+              {
+                "path": "extension.npz",
+                "sha256": "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f",
+                "size_bytes": 57967
+              }
+            ]
+          },
+          "selected_metrics": {
+            "rmse": 651.076955004872,
+            "mae": 533.1944548232057
+          },
+          "wall_seconds": 3.3889820980002696
+        },
+        {
+          "selected_artifact_id": "local-B-2-m2",
+          "hypothesis": "Bounded source-only update may improve the current stage against the inherited model.",
+          "change_summary": "Tested residual from the mounted parent on this round's authorized training projection.",
+          "reason": "kept_parent; model call fixture-B-3; valid decision=True; paired rmse gain=-7.90521851010476; positive means improvement; eligible=False; failure=None.",
+          "configuration": {
+            "dataset": "B",
+            "round": 3,
+            "stage": "public-replay",
+            "parent_artifact_id": "local-B-2-m2",
+            "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+            "parent_files_sha256": [
+              "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+              "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f"
+            ],
+            "action": "residual",
+            "train_rows": 7032,
+            "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "recipe": {
+              "epochs": 0,
+              "solver_fits": 1,
+              "trees": 36,
+              "strength": 0.9,
+              "depth": 5
+            },
+            "model_name": "Qwen/Qwen3.8-27B",
+            "eligible_child": false,
+            "measurement_ids": [
+              "local-B-3-m1",
+              "local-B-3-m2"
+            ],
+            "paired_parent": {
+              "rmse": 651.076955004872,
+              "mae": 533.1944548232057
+            },
+            "measured_child": {
+              "rmse": 658.9821735149768,
+              "mae": 538.3478496415399
+            },
+            "positive_is_better_gain": -7.90521851010476,
+            "error": null,
+            "selection": "kept_parent",
+            "proposal": {
+              "selection": "parent",
+              "next_action": "residual_light",
+              "reason": "valid local fixture policy (conservative)"
+            },
+            "gateway_token_usage": {},
+            "selected_artifact_id": "local-B-2-m2",
+            "cpu_seconds": 1.1321511549999999,
+            "participant_wall_seconds": 1.3659451450002962
+          },
+          "history_ids": [
+            "history-B-1",
+            "history-B-2"
+          ],
+          "model_call_ids": [
+            "fixture-B-3"
+          ],
+          "seed": 42,
+          "id": "history-B-3",
+          "trace": [
+            "history_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "model_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "state_request",
+            "round_complete"
+          ],
+          "measurements": [
+            {
+              "artifact_id": "local-B-3-m1",
+              "metrics": {
+                "rmse": 651.076955004872,
+                "mae": 533.1944548232057
+              },
+              "cached_identical_artifact": true,
+              "artifact": {
+                "artifact_id": "local-B-3-m1",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                    "size_bytes": 36600
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f",
+                    "size_bytes": 57967
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "B",
+                "round": 3,
+                "stage": "public-replay",
+                "parent_artifact_id": "local-B-2-m2",
+                "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                "parent_files_sha256": [
+                  "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                  "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f"
+                ],
+                "action": "residual",
+                "train_rows": 7032,
+                "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "role": "paired_parent"
+              }
+            },
+            {
+              "artifact_id": "local-B-3-m2",
+              "metrics": {
+                "rmse": 658.9821735149768,
+                "mae": 538.3478496415399
+              },
+              "cached_identical_artifact": true,
+              "artifact": {
+                "artifact_id": "local-B-3-m2",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                    "size_bytes": 36600
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785",
+                    "size_bytes": 19545
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "B",
+                "round": 3,
+                "stage": "public-replay",
+                "parent_artifact_id": "local-B-2-m2",
+                "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                "parent_files_sha256": [
+                  "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                  "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f"
+                ],
+                "action": "residual",
+                "train_rows": 7032,
+                "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "recipe": {
+                  "epochs": 0,
+                  "solver_fits": 1,
+                  "trees": 36,
+                  "strength": 0.9,
+                  "depth": 5
+                }
+              }
+            }
+          ],
+          "new_state_sha256": "sha256:1b966f460a6b9a179467317872f995ea532b3f8cd2705584889365d5fadf9287",
+          "parent_state_sha256": "sha256:59032712acbc661623c4999ac084bb792968539cd4d416479215f0d8265ba9f2",
+          "upload_chunks": 8,
+          "bytes_uploaded": {
+            "candidate": 150712,
+            "state": 2311
+          },
+          "qwen": {
+            "call_id": "fixture-B-3",
+            "request": {
+              "facts": {
+                "dataset": "B",
+                "round": 3,
+                "metric": "rmse",
+                "direction": "minimize",
+                "action": "residual",
+                "paired_parent": {
+                  "rmse": 651.076955004872,
+                  "mae": 533.1944548232057
+                },
+                "child": {
+                  "rmse": 658.9821735149768,
+                  "mae": 538.3478496415399
+                },
+                "positive_is_better_gain": -7.90521851010476,
+                "eligible_child": false,
+                "failure": null,
+                "candidate_actions_for_next_round": [
+                  "residual",
+                  "b_vibration_correction",
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "next_if_parent": [
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "next_if_child": [],
+                "history_checkpoint_count": 2,
+                "recent_host_history": [
+                  {
+                    "id": "history-B-1",
+                    "round": 1,
+                    "action": "residual",
+                    "selection": "accepted",
+                    "positive_is_better_gain": 22.177659089334497
+                  },
+                  {
+                    "id": "history-B-2",
+                    "round": 2,
+                    "action": "b_vibration_correction",
+                    "selection": "accepted",
+                    "positive_is_better_gain": 7.90521851010476
+                  }
+                ],
+                "recent_attempts": [
+                  {
+                    "parent": [
+                      "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                      null
+                    ],
+                    "train": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                    "action": "residual",
+                    "gain": 22.177659089334497,
+                    "decision": "accepted",
+                    "failure": null,
+                    "stage": "public-replay"
+                  },
+                  {
+                    "parent": [
+                      "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                      "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785"
+                    ],
+                    "train": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                    "action": "b_vibration_correction",
+                    "gain": 7.90521851010476,
+                    "decision": "accepted",
+                    "failure": null,
+                    "stage": "public-replay"
+                  }
+                ]
+              }
+            },
+            "response": {
+              "choices": [
+                {
+                  "message": {
+                    "content": "{\"selection\": \"parent\", \"next_action\": \"residual_light\", \"reason\": \"valid local fixture policy (conservative)\"}"
+                  }
+                }
+              ]
+            }
+          },
+          "selected": {
+            "artifact_id": "local-B-2-m2",
+            "artifact": {
+              "checkpoint_paths": [
+                "checkpoint.npz",
+                "extension.npz"
+              ],
+              "code_paths": [],
+              "predict_argv": [
+                "python3",
+                "/app/harness.py",
+                "predict"
+              ]
+            },
+            "files": [
+              {
+                "path": "checkpoint.npz",
+                "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "size_bytes": 36600
+              },
+              {
+                "path": "extension.npz",
+                "sha256": "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f",
+                "size_bytes": 57967
+              }
+            ]
+          },
+          "selected_metrics": {
+            "rmse": 651.076955004872,
+            "mae": 533.1944548232057
+          },
+          "wall_seconds": 1.9582508570001664
+        },
+        {
+          "selected_artifact_id": "local-B-2-m2",
+          "hypothesis": "Bounded source-only update may improve the current stage against the inherited model.",
+          "change_summary": "Tested residual_light from the mounted parent on this round's authorized training projection.",
+          "reason": "kept_parent; model call fixture-B-4; valid decision=True; paired rmse gain=-15.770827003689533; positive means improvement; eligible=False; failure=None.",
+          "configuration": {
+            "dataset": "B",
+            "round": 4,
+            "stage": "public-replay",
+            "parent_artifact_id": "local-B-2-m2",
+            "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+            "parent_files_sha256": [
+              "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+              "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f"
+            ],
+            "action": "residual_light",
+            "train_rows": 7032,
+            "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+            "recipe": {
+              "epochs": 0,
+              "solver_fits": 1,
+              "trees": 20,
+              "strength": 0.65,
+              "depth": 3
+            },
+            "model_name": "Qwen/Qwen3.8-27B",
+            "eligible_child": false,
+            "measurement_ids": [
+              "local-B-4-m1",
+              "local-B-4-m2"
+            ],
+            "paired_parent": {
+              "rmse": 651.076955004872,
+              "mae": 533.1944548232057
+            },
+            "measured_child": {
+              "rmse": 666.8477820085616,
+              "mae": 552.3353279359106
+            },
+            "positive_is_better_gain": -15.770827003689533,
+            "error": null,
+            "selection": "kept_parent",
+            "proposal": {
+              "selection": "parent",
+              "next_action": "adam_small",
+              "reason": "valid local fixture policy (conservative)"
+            },
+            "gateway_token_usage": {},
+            "selected_artifact_id": "local-B-2-m2",
+            "cpu_seconds": 1.087053225,
+            "participant_wall_seconds": 2.1077969699999812
+          },
+          "history_ids": [
+            "history-B-1",
+            "history-B-2",
+            "history-B-3"
+          ],
+          "model_call_ids": [
+            "fixture-B-4"
+          ],
+          "seed": 42,
+          "id": "history-B-4",
+          "trace": [
+            "history_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "model_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "state_request",
+            "round_complete"
+          ],
+          "measurements": [
+            {
+              "artifact_id": "local-B-4-m1",
+              "metrics": {
+                "rmse": 651.076955004872,
+                "mae": 533.1944548232057
+              },
+              "cached_identical_artifact": true,
+              "artifact": {
+                "artifact_id": "local-B-4-m1",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                    "size_bytes": 36600
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f",
+                    "size_bytes": 57967
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "B",
+                "round": 4,
+                "stage": "public-replay",
+                "parent_artifact_id": "local-B-2-m2",
+                "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                "parent_files_sha256": [
+                  "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                  "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f"
+                ],
+                "action": "residual_light",
+                "train_rows": 7032,
+                "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "role": "paired_parent"
+              }
+            },
+            {
+              "artifact_id": "local-B-4-m2",
+              "metrics": {
+                "rmse": 666.8477820085616,
+                "mae": 552.3353279359106
+              },
+              "cached_identical_artifact": false,
+              "artifact": {
+                "artifact_id": "local-B-4-m2",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                    "size_bytes": 36600
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:6f21dc955320f96d17dfcaa1de3af3fc90cae6295e668eb270ff919eb2242af2",
+                    "size_bytes": 4897
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "B",
+                "round": 4,
+                "stage": "public-replay",
+                "parent_artifact_id": "local-B-2-m2",
+                "parent_checkpoint_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "train_sha256": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                "parent_files_sha256": [
+                  "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                  "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f"
+                ],
+                "action": "residual_light",
+                "train_rows": 7032,
+                "changed_native_sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "recipe": {
+                  "epochs": 0,
+                  "solver_fits": 1,
+                  "trees": 20,
+                  "strength": 0.65,
+                  "depth": 3
+                }
+              }
+            }
+          ],
+          "new_state_sha256": "sha256:323af814d8ff49b09ee77d866d709c495504176cce2195adefccf7426c39e7a7",
+          "parent_state_sha256": "sha256:1b966f460a6b9a179467317872f995ea532b3f8cd2705584889365d5fadf9287",
+          "upload_chunks": 8,
+          "bytes_uploaded": {
+            "candidate": 136064,
+            "state": 2665
+          },
+          "qwen": {
+            "call_id": "fixture-B-4",
+            "request": {
+              "facts": {
+                "dataset": "B",
+                "round": 4,
+                "metric": "rmse",
+                "direction": "minimize",
+                "action": "residual_light",
+                "paired_parent": {
+                  "rmse": 651.076955004872,
+                  "mae": 533.1944548232057
+                },
+                "child": {
+                  "rmse": 666.8477820085616,
+                  "mae": 552.3353279359106
+                },
+                "positive_is_better_gain": -15.770827003689533,
+                "eligible_child": false,
+                "failure": null,
+                "candidate_actions_for_next_round": [
+                  "residual",
+                  "b_vibration_correction",
+                  "residual_light",
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "next_if_parent": [
+                  "adam_small",
+                  "adam_tiny"
+                ],
+                "next_if_child": [],
+                "history_checkpoint_count": 3,
+                "recent_host_history": [
+                  {
+                    "id": "history-B-1",
+                    "round": 1,
+                    "action": "residual",
+                    "selection": "accepted",
+                    "positive_is_better_gain": 22.177659089334497
+                  },
+                  {
+                    "id": "history-B-2",
+                    "round": 2,
+                    "action": "b_vibration_correction",
+                    "selection": "accepted",
+                    "positive_is_better_gain": 7.90521851010476
+                  },
+                  {
+                    "id": "history-B-3",
+                    "round": 3,
+                    "action": "residual",
+                    "selection": "kept_parent",
+                    "positive_is_better_gain": -7.90521851010476
+                  }
+                ],
+                "recent_attempts": [
+                  {
+                    "parent": [
+                      "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                      null
+                    ],
+                    "train": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                    "action": "residual",
+                    "gain": 22.177659089334497,
+                    "decision": "accepted",
+                    "failure": null,
+                    "stage": "public-replay"
+                  },
+                  {
+                    "parent": [
+                      "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                      "sha256:eec0541cb92deae2b0df259872a6107a88174326a177998de6c1c1b9e2ee2785"
+                    ],
+                    "train": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                    "action": "b_vibration_correction",
+                    "gain": 7.90521851010476,
+                    "decision": "accepted",
+                    "failure": null,
+                    "stage": "public-replay"
+                  },
+                  {
+                    "parent": [
+                      "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                      "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f"
+                    ],
+                    "train": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+                    "action": "residual",
+                    "gain": -7.90521851010476,
+                    "decision": "kept_parent",
+                    "failure": null,
+                    "stage": "public-replay"
+                  }
+                ]
+              }
+            },
+            "response": {
+              "choices": [
+                {
+                  "message": {
+                    "content": "{\"selection\": \"parent\", \"next_action\": \"adam_small\", \"reason\": \"valid local fixture policy (conservative)\"}"
+                  }
+                }
+              ]
+            }
+          },
+          "selected": {
+            "artifact_id": "local-B-2-m2",
+            "artifact": {
+              "checkpoint_paths": [
+                "checkpoint.npz",
+                "extension.npz"
+              ],
+              "code_paths": [],
+              "predict_argv": [
+                "python3",
+                "/app/harness.py",
+                "predict"
+              ]
+            },
+            "files": [
+              {
+                "path": "checkpoint.npz",
+                "sha256": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+                "size_bytes": 36600
+              },
+              {
+                "path": "extension.npz",
+                "sha256": "sha256:904eabc710b22e033fce168b3658db2203db2d0ba62de7dc9907462d3f26ea1f",
+                "size_bytes": 57967
+              }
+            ]
+          },
+          "selected_metrics": {
+            "rmse": 651.076955004872,
+            "mae": 533.1944548232057
+          },
+          "wall_seconds": 2.7145749270002852
+        }
+      ],
+      "hashes": {
+        "parent": "sha256:c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+        "train": "sha256:71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+        "validation": "sha256:23673a66bc22a166bf2f47b18f9c9d594f7e66a9aad88ddbccbcaea2310d9eb3"
+      },
+      "validation_rows": 1679,
+      "accepted": 2,
+      "candidate_measurements": 8,
+      "real_local_candidate_fits": 4,
+      "new_full_prediction_passes": 5,
+      "elapsed_seconds": 13.072004784000455
+    }
+  },
+  "network": "none",
+  "scope": "local protocol fixture with valid decisions",
+  "image_bytes": 570679391,
+  "paid_request_count": 0,
+  "paid_charged_upper_cny": 0,
+  "official_scoring_ready": false
+}

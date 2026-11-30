@@ -1,0 +1,13 @@
+{
+  "config": {
+    "c": 8.0,
+    "copies": 0,
+    "gamma_factor": 0.25,
+    "weight": 0.35
+  },
+  "development_cv_original": 0.9491213119590598,
+  "development_cv_candidate": 0.9676196650319268,
+  "development_sha256": "sha256:0b4af8d794439c18a1d3f7c9175d9a80bcec97fef05ef23767b31d69b0d61be3",
+  "hidden_opened": false,
+  "selection_basis": "mean development-only 3-fold Macro-F1"
+}

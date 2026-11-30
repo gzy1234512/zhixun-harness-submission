@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-30",
+  "claims": {
+    "simulated_hidden": {
+      "n": 223,
+      "original_macro_f1": 0.9469125610659274,
+      "candidate_macro_f1": 0.9643655250851654,
+      "original_errors": 8,
+      "candidate_errors": 6,
+      "error_reduction": 0.25
+    },
+    "fixed_pipeline_public": {
+      "n": 1244,
+      "original_macro_f1": 0.9153108175122949,
+      "candidate_macro_f1": 0.9265621676085022,
+      "original_errors": 35,
+      "candidate_errors": 23,
+      "error_reduction": 0.34285714285714286
+    },
+    "real_qwen_closed_loop": {
+      "n": 1244,
+      "original_macro_f1": 0.9187391435822055,
+      "candidate_macro_f1": 0.9294490373631582,
+      "original_errors": 40,
+      "candidate_errors": 19,
+      "error_reduction": 0.525
+    }
+  },
+  "project_tests": 39,
+  "sdk_tests": 18,
+  "paid_calls": 20,
+  "paid_charged_upper_cny": 0.47900774999999995,
+  "unique_call_ids": true,
+  "same_starting_checkpoint_and_projections": true,
+  "runtime_source_sha256": {
+    "contest_submission.py": "4545ff3a14bc37d2f74e47b18de5c23f2ff8b410ee47643fcfbe98ab276d4e64",
+    "contest_engine/model.py": "43a804970f0335772de7ed3742154aaf6bf0cbc8f61feb5262b990d707da7b9c",
+    "contest_engine/a_drift.py": "fba4320f0f35fac88af32a7cb1879e4e18619ea63eb54eb551a56c95d312fea5",
+    "contest_engine/a_kernel.py": "0cb659d05e4791ce4921ad751fe6926d02778f1485ff820b72339877fb06a0d3"
+  },
+  "model": "Qwen/Qwen3.8-27B",
+  "image_id": "sha256:f16e9e6686bff0be3842084fe0eb87ca37a5298dc5d72c001655721ffc40080d",
+  "heldout_evaluation_rounds": 3,
+  "limitation": "20% means classification-error reduction, not relative Macro-F1. Holdout used for iterative validation; no claim of blind final testing or official hidden scores."
+}

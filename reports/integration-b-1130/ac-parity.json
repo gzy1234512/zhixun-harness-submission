@@ -1,0 +1,23 @@
+{
+  "A": {
+    "same_inputs": true,
+    "same_baseline": true,
+    "same_final_metrics": true,
+    "metrics": {
+      "macro_f1": 0.8806219018289454,
+      "accuracy": 0.9445337620578779,
+      "acetaldehyde_tp": 105,
+      "acetaldehyde_n": 109
+    }
+  },
+  "C": {
+    "same_inputs": true,
+    "same_baseline": true,
+    "same_final_metrics": true,
+    "metrics": {
+      "rmse": 47.66136008399762,
+      "mae": 33.91351379760582,
+      "nasa_score": 1718228347.9495432
+    }
+  }
+}

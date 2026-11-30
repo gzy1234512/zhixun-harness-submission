@@ -1,0 +1,12 @@
+test_action_requires_legacy_residual_and_is_B_only (test_b_correction.BCorrectionTests.test_action_requires_legacy_residual_and_is_B_only) ... ok
+test_bounded_prediction_frozen_native_and_exact_reload (test_b_correction.BCorrectionTests.test_bounded_prediction_frozen_native_and_exact_reload) ... ok
+test_good_measurements_and_valid_decision_accept_child (test_b_correction.BCorrectionTests.test_good_measurements_and_valid_decision_accept_child) ... ok
+test_insufficient_rmse_gain_or_worse_mae_blocks_child (test_b_correction.BCorrectionTests.test_insufficient_rmse_gain_or_worse_mae_blocks_child) ... ok
+test_missing_validation_or_invalid_decision_keeps_parent (test_b_correction.BCorrectionTests.test_missing_validation_or_invalid_decision_keeps_parent) ... ok
+test_near_failure_regression_blocks_child (test_b_correction.BCorrectionTests.test_near_failure_regression_blocks_child) ... ok
+test_same_stage_does_not_repeat_and_new_stage_reopens (test_b_correction.BCorrectionTests.test_same_stage_does_not_repeat_and_new_stage_reopens) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.249s
+
+OK

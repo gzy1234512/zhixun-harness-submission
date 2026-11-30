@@ -1,0 +1,1393 @@
+{
+  "image_id": "sha256:0b884f75c2cdcb0a469d39142f30b6ee7752b459be251d06a6af987b718cb62c",
+  "mode": "fixture",
+  "run_id": "contest-104-v3-b-ac-check-1130",
+  "tasks": "AC",
+  "rounds": 1,
+  "local_host_sha256": "sha256:28d6a5ed18fc7d4a4b3576acbd918aaf68de84046609e0180f63dff376dc912a",
+  "model": "Qwen/Qwen3.8-27B",
+  "memory_gib": 4,
+  "cpus": 2,
+  "passed": true,
+  "describe": {
+    "protocol": "contest.harness.workspace.v2",
+    "model_access": "host_gateway_rpc",
+    "sdk": "contest_harness",
+    "sdk_version": "1.0.4",
+    "tasks": [
+      "classification",
+      "regression"
+    ]
+  },
+  "runs": {
+    "A": {
+      "baseline": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515,
+        "acetaldehyde_tp": 0,
+        "acetaldehyde_n": 109
+      },
+      "final": {
+        "macro_f1": 0.8806219018289454,
+        "accuracy": 0.9445337620578779,
+        "acetaldehyde_tp": 105,
+        "acetaldehyde_n": 109
+      },
+      "final_artifact": {
+        "artifact_id": "local-A-1-m2",
+        "artifact": {
+          "checkpoint_paths": [
+            "checkpoint.npz",
+            "extension.npz"
+          ],
+          "code_paths": [],
+          "predict_argv": [
+            "python3",
+            "/app/harness.py",
+            "predict"
+          ]
+        },
+        "files": [
+          {
+            "path": "checkpoint.npz",
+            "sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+            "size_bytes": 132180
+          },
+          {
+            "path": "extension.npz",
+            "sha256": "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964",
+            "size_bytes": 27887
+          }
+        ]
+      },
+      "rounds": [
+        {
+          "selected_artifact_id": "local-A-1-m2",
+          "hypothesis": "Bounded source-only update may improve the current stage against the inherited model.",
+          "change_summary": "Tested decay_pair from the mounted parent on this round's authorized training projection.",
+          "reason": "accepted; model call fixture-A-1; valid decision=True; paired macro_f1 gain=0.16659217975007445; positive means improvement; eligible=True; failure=None. next_action=ratio_ensemble (accepted).",
+          "configuration": {
+            "dataset": "A",
+            "round": 1,
+            "stage": "public-replay",
+            "parent_artifact_id": "baseline-A",
+            "parent_checkpoint_sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+            "train_sha256": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+            "parent_files_sha256": [
+              "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+              null
+            ],
+            "action": "decay_pair",
+            "policy_context": {
+              "stage": "public-replay",
+              "train_sha256": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+              "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+            },
+            "state_migration": null,
+            "action_requested": null,
+            "action_resolution": {
+              "reason": "initial_first_available",
+              "requested": null
+            },
+            "evaluation_context": {
+              "stage": "public-replay",
+              "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+            },
+            "train_rows": 445,
+            "changed_native_sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+            "recipe": {
+              "epochs": 0,
+              "solver_fits": 1,
+              "gate": [
+                0,
+                3
+              ],
+              "support": 66,
+              "preserved_toluene": false
+            },
+            "model_name": "Qwen/Qwen3.8-27B",
+            "eligible_child": true,
+            "measurement_ids": [
+              "local-A-1-m1",
+              "local-A-1-m2"
+            ],
+            "paired_parent": {
+              "macro_f1": 0.7140297220788709,
+              "accuracy": 0.8786173633440515
+            },
+            "measured_child": {
+              "macro_f1": 0.8806219018289454,
+              "accuracy": 0.9445337620578779
+            },
+            "positive_is_better_gain": 0.16659217975007445,
+            "error": null,
+            "selection": "accepted",
+            "proposal": {
+              "selection": "child",
+              "next_action": "ratio_ensemble",
+              "reason": "valid local fixture policy (conservative)"
+            },
+            "gateway_token_usage": {},
+            "selected_artifact_id": "local-A-1-m2",
+            "classification": {
+              "source": "local public validation replay; platform macro_f1 remains authoritative",
+              "labels": [
+                "Ethanol",
+                "Ethylene",
+                "Ammonia",
+                "Acetaldehyde",
+                "Acetone",
+                "Toluene"
+              ],
+              "rows": 1244,
+              "parent": {
+                "per_class": {
+                  "Ethanol": {
+                    "f1": 0.683982683982684,
+                    "recall": 0.9634146341463414,
+                    "support": 164
+                  },
+                  "Ethylene": {
+                    "f1": 0.9422776911076443,
+                    "recall": 0.9041916167664671,
+                    "support": 334
+                  },
+                  "Ammonia": {
+                    "f1": 0.9950248756218906,
+                    "recall": 1.0,
+                    "support": 100
+                  },
+                  "Acetaldehyde": {
+                    "f1": 0.0,
+                    "recall": 0.0,
+                    "support": 109
+                  },
+                  "Acetone": {
+                    "f1": 0.9962264150943396,
+                    "recall": 0.9924812030075187,
+                    "support": 532
+                  },
+                  "Toluene": {
+                    "f1": 0.6666666666666666,
+                    "recall": 1.0,
+                    "support": 5
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    158,
+                    5,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    32,
+                    302,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    100,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    108,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    528,
+                    4
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    5
+                  ]
+                ],
+                "macro_f1": 0.7140297220788709,
+                "accuracy": 0.8786173633440515
+              },
+              "child": {
+                "per_class": {
+                  "Ethanol": {
+                    "f1": 0.8333333333333334,
+                    "recall": 0.823170731707317,
+                    "support": 164
+                  },
+                  "Ethylene": {
+                    "f1": 0.9422776911076443,
+                    "recall": 0.9041916167664671,
+                    "support": 334
+                  },
+                  "Ammonia": {
+                    "f1": 0.9950248756218906,
+                    "recall": 1.0,
+                    "support": 100
+                  },
+                  "Acetaldehyde": {
+                    "f1": 0.8502024291497976,
+                    "recall": 0.963302752293578,
+                    "support": 109
+                  },
+                  "Acetone": {
+                    "f1": 0.9962264150943396,
+                    "recall": 0.9924812030075187,
+                    "support": 532
+                  },
+                  "Toluene": {
+                    "f1": 0.6666666666666666,
+                    "recall": 1.0,
+                    "support": 5
+                  }
+                },
+                "confusion_matrix": [
+                  [
+                    135,
+                    5,
+                    1,
+                    23,
+                    0,
+                    0
+                  ],
+                  [
+                    22,
+                    302,
+                    0,
+                    10,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    100,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0,
+                    0,
+                    105,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    528,
+                    4
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    5
+                  ]
+                ],
+                "macro_f1": 0.8806219018289454,
+                "accuracy": 0.9445337620578779
+              },
+              "confusion_delta": [
+                [
+                  -23,
+                  0,
+                  0,
+                  23,
+                  0,
+                  0
+                ],
+                [
+                  -10,
+                  0,
+                  0,
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  -105,
+                  0,
+                  0,
+                  105,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "changed_predictions": 138,
+              "mcnemar": {
+                "classes": [
+                  "Ethanol",
+                  "Acetaldehyde"
+                ],
+                "scope": "true labels in ethanol/acetaldehyde pair",
+                "support": 273,
+                "improved": 105,
+                "worsened": 23,
+                "p_value": 1.0313887967736937e-13,
+                "method": "two-sided exact binomial"
+              },
+              "toluene_support": 5
+            },
+            "duplicate": null,
+            "candidate_files_sha256": [
+              "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+              "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964"
+            ],
+            "next_action_validation": {
+              "branch": "child",
+              "original": "ratio_ensemble",
+              "actual": "ratio_ensemble",
+              "reason": "accepted",
+              "allowed": [
+                "ratio_ensemble",
+                "adam_small",
+                "adam_tiny",
+                "toluene_check",
+                "decay_triad"
+              ]
+            },
+            "cpu_seconds": 0.7730937139999999,
+            "participant_wall_seconds": 1.9737877159986965
+          },
+          "history_ids": [],
+          "model_call_ids": [
+            "fixture-A-1"
+          ],
+          "seed": 42,
+          "id": "history-A-1",
+          "trace": [
+            "history_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "model_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "state_request",
+            "round_complete"
+          ],
+          "measurements": [
+            {
+              "artifact_id": "local-A-1-m1",
+              "metrics": {
+                "macro_f1": 0.7140297220788709,
+                "accuracy": 0.8786173633440515,
+                "acetaldehyde_tp": 0,
+                "acetaldehyde_n": 109
+              },
+              "cached_identical_artifact": true,
+              "artifact": {
+                "artifact_id": "local-A-1-m1",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                    "size_bytes": 132180
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "A",
+                "round": 1,
+                "stage": "public-replay",
+                "parent_artifact_id": "baseline-A",
+                "parent_checkpoint_sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                "train_sha256": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+                "parent_files_sha256": [
+                  "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                  null
+                ],
+                "action": "decay_pair",
+                "policy_context": {
+                  "stage": "public-replay",
+                  "train_sha256": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+                  "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+                },
+                "state_migration": null,
+                "action_requested": null,
+                "action_resolution": {
+                  "reason": "initial_first_available",
+                  "requested": null
+                },
+                "evaluation_context": {
+                  "stage": "public-replay",
+                  "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+                },
+                "train_rows": 445,
+                "changed_native_sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                "role": "paired_parent"
+              }
+            },
+            {
+              "artifact_id": "local-A-1-m2",
+              "metrics": {
+                "macro_f1": 0.8806219018289454,
+                "accuracy": 0.9445337620578779,
+                "acetaldehyde_tp": 105,
+                "acetaldehyde_n": 109
+              },
+              "cached_identical_artifact": false,
+              "artifact": {
+                "artifact_id": "local-A-1-m2",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                    "size_bytes": 132180
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964",
+                    "size_bytes": 27887
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "A",
+                "round": 1,
+                "stage": "public-replay",
+                "parent_artifact_id": "baseline-A",
+                "parent_checkpoint_sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                "train_sha256": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+                "parent_files_sha256": [
+                  "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                  null
+                ],
+                "action": "decay_pair",
+                "policy_context": {
+                  "stage": "public-replay",
+                  "train_sha256": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+                  "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+                },
+                "state_migration": null,
+                "action_requested": null,
+                "action_resolution": {
+                  "reason": "initial_first_available",
+                  "requested": null
+                },
+                "evaluation_context": {
+                  "stage": "public-replay",
+                  "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+                },
+                "train_rows": 445,
+                "changed_native_sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                "recipe": {
+                  "epochs": 0,
+                  "solver_fits": 1,
+                  "gate": [
+                    0,
+                    3
+                  ],
+                  "support": 66,
+                  "preserved_toluene": false
+                }
+              }
+            }
+          ],
+          "new_state_sha256": "sha256:e9ac4851cc40e1f8c9e785de7f50c2bbb196b63f137e4f8bd844bbfc6514073e",
+          "parent_state_sha256": null,
+          "upload_chunks": 12,
+          "bytes_uploaded": {
+            "candidate": 292247,
+            "state": 5861
+          },
+          "qwen": {
+            "call_id": "fixture-A-1",
+            "request": {
+              "facts": {
+                "dataset": "A",
+                "round": 1,
+                "metric": "macro_f1",
+                "direction": "maximize",
+                "action": "decay_pair",
+                "paired_parent": {
+                  "macro_f1": 0.7140297220788709,
+                  "accuracy": 0.8786173633440515
+                },
+                "child": {
+                  "macro_f1": 0.8806219018289454,
+                  "accuracy": 0.9445337620578779
+                },
+                "positive_is_better_gain": 0.16659217975007445,
+                "eligible_child": true,
+                "failure": null,
+                "candidate_actions_for_next_round": [
+                  "decay_pair",
+                  "ratio_ensemble",
+                  "drift_blend",
+                  "drift_kernel",
+                  "adam_small",
+                  "adam_tiny",
+                  "toluene_check",
+                  "decay_triad"
+                ],
+                "next_if_parent": [
+                  "ratio_ensemble",
+                  "adam_small",
+                  "adam_tiny",
+                  "decay_triad"
+                ],
+                "next_if_child": [
+                  "ratio_ensemble",
+                  "adam_small",
+                  "adam_tiny",
+                  "toluene_check",
+                  "decay_triad"
+                ],
+                "history_checkpoint_count": 0,
+                "recent_host_history": [],
+                "recent_attempts": [],
+                "classification": {
+                  "source": "local public validation replay; platform macro_f1 remains authoritative",
+                  "labels": [
+                    "Ethanol",
+                    "Ethylene",
+                    "Ammonia",
+                    "Acetaldehyde",
+                    "Acetone",
+                    "Toluene"
+                  ],
+                  "rows": 1244,
+                  "parent": {
+                    "per_class": {
+                      "Ethanol": {
+                        "f1": 0.683982683982684,
+                        "recall": 0.9634146341463414,
+                        "support": 164
+                      },
+                      "Ethylene": {
+                        "f1": 0.9422776911076443,
+                        "recall": 0.9041916167664671,
+                        "support": 334
+                      },
+                      "Ammonia": {
+                        "f1": 0.9950248756218906,
+                        "recall": 1.0,
+                        "support": 100
+                      },
+                      "Acetaldehyde": {
+                        "f1": 0.0,
+                        "recall": 0.0,
+                        "support": 109
+                      },
+                      "Acetone": {
+                        "f1": 0.9962264150943396,
+                        "recall": 0.9924812030075187,
+                        "support": 532
+                      },
+                      "Toluene": {
+                        "f1": 0.6666666666666666,
+                        "recall": 1.0,
+                        "support": 5
+                      }
+                    },
+                    "confusion_matrix": [
+                      [
+                        158,
+                        5,
+                        1,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        32,
+                        302,
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        100,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        108,
+                        0,
+                        0,
+                        0,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        0,
+                        0,
+                        0,
+                        528,
+                        4
+                      ],
+                      [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        5
+                      ]
+                    ],
+                    "macro_f1": 0.7140297220788709,
+                    "accuracy": 0.8786173633440515
+                  },
+                  "child": {
+                    "per_class": {
+                      "Ethanol": {
+                        "f1": 0.8333333333333334,
+                        "recall": 0.823170731707317,
+                        "support": 164
+                      },
+                      "Ethylene": {
+                        "f1": 0.9422776911076443,
+                        "recall": 0.9041916167664671,
+                        "support": 334
+                      },
+                      "Ammonia": {
+                        "f1": 0.9950248756218906,
+                        "recall": 1.0,
+                        "support": 100
+                      },
+                      "Acetaldehyde": {
+                        "f1": 0.8502024291497976,
+                        "recall": 0.963302752293578,
+                        "support": 109
+                      },
+                      "Acetone": {
+                        "f1": 0.9962264150943396,
+                        "recall": 0.9924812030075187,
+                        "support": 532
+                      },
+                      "Toluene": {
+                        "f1": 0.6666666666666666,
+                        "recall": 1.0,
+                        "support": 5
+                      }
+                    },
+                    "confusion_matrix": [
+                      [
+                        135,
+                        5,
+                        1,
+                        23,
+                        0,
+                        0
+                      ],
+                      [
+                        22,
+                        302,
+                        0,
+                        10,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        100,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        3,
+                        0,
+                        0,
+                        105,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        0,
+                        0,
+                        0,
+                        528,
+                        4
+                      ],
+                      [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        5
+                      ]
+                    ],
+                    "macro_f1": 0.8806219018289454,
+                    "accuracy": 0.9445337620578779
+                  },
+                  "confusion_delta": [
+                    [
+                      -23,
+                      0,
+                      0,
+                      23,
+                      0,
+                      0
+                    ],
+                    [
+                      -10,
+                      0,
+                      0,
+                      10,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      -105,
+                      0,
+                      0,
+                      105,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  "changed_predictions": 138,
+                  "mcnemar": {
+                    "classes": [
+                      "Ethanol",
+                      "Acetaldehyde"
+                    ],
+                    "scope": "true labels in ethanol/acetaldehyde pair",
+                    "support": 273,
+                    "improved": 105,
+                    "worsened": 23,
+                    "p_value": 1.0313887967736937e-13,
+                    "method": "two-sided exact binomial"
+                  },
+                  "toluene_support": 5
+                },
+                "duplicate": null,
+                "policy_context": {
+                  "stage": "public-replay",
+                  "train_sha256": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+                  "validation_sha256": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+                },
+                "state_migration": null,
+                "action_resolution": {
+                  "reason": "initial_first_available",
+                  "requested": null
+                }
+              }
+            },
+            "response": {
+              "choices": [
+                {
+                  "message": {
+                    "content": "{\"selection\": \"child\", \"next_action\": \"ratio_ensemble\", \"reason\": \"valid local fixture policy (conservative)\"}"
+                  }
+                }
+              ]
+            }
+          },
+          "selected": {
+            "artifact_id": "local-A-1-m2",
+            "artifact": {
+              "checkpoint_paths": [
+                "checkpoint.npz",
+                "extension.npz"
+              ],
+              "code_paths": [],
+              "predict_argv": [
+                "python3",
+                "/app/harness.py",
+                "predict"
+              ]
+            },
+            "files": [
+              {
+                "path": "checkpoint.npz",
+                "sha256": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+                "size_bytes": 132180
+              },
+              {
+                "path": "extension.npz",
+                "sha256": "sha256:407f839ae99acbe3d8360a9b06fc313422a4a6a9d1bc5069466b30d4d0ebe964",
+                "size_bytes": 27887
+              }
+            ]
+          },
+          "selected_metrics": {
+            "macro_f1": 0.8806219018289454,
+            "accuracy": 0.9445337620578779,
+            "acetaldehyde_tp": 105,
+            "acetaldehyde_n": 109
+          },
+          "wall_seconds": 2.7484393139984604
+        }
+      ],
+      "hashes": {
+        "parent": "sha256:fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+        "train": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+        "validation": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+      },
+      "validation_rows": 1244,
+      "accepted": 1,
+      "candidate_measurements": 2,
+      "real_local_candidate_fits": 1,
+      "new_full_prediction_passes": 3,
+      "elapsed_seconds": 5.001680940998995
+    },
+    "C": {
+      "baseline": {
+        "rmse": 52.86857256611151,
+        "mae": 38.89982982666355,
+        "nasa_score": 5823439325.342463
+      },
+      "final": {
+        "rmse": 47.66136008399762,
+        "mae": 33.91351379760582,
+        "nasa_score": 1718228347.9495432
+      },
+      "final_artifact": {
+        "artifact_id": "local-C-1-m2",
+        "artifact": {
+          "checkpoint_paths": [
+            "checkpoint.npz",
+            "extension.npz"
+          ],
+          "code_paths": [],
+          "predict_argv": [
+            "python3",
+            "/app/harness.py",
+            "predict"
+          ]
+        },
+        "files": [
+          {
+            "path": "checkpoint.npz",
+            "sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+            "size_bytes": 28848
+          },
+          {
+            "path": "extension.npz",
+            "sha256": "sha256:87b342e5dacc9fcc2c20f4bc70bddf63bb151c7ae00d1398df5b17f7b3a7b00f",
+            "size_bytes": 93037
+          }
+        ]
+      },
+      "rounds": [
+        {
+          "selected_artifact_id": "local-C-1-m2",
+          "hypothesis": "Bounded source-only update may improve the current stage against the inherited model.",
+          "change_summary": "Tested c_bounded from the mounted parent on this round's authorized training projection.",
+          "reason": "accepted; model call fixture-C-1; valid decision=True; paired rmse gain=5.2072124821138885; positive means improvement; eligible=True; failure=None. next_action=c_native_small (accepted).",
+          "configuration": {
+            "dataset": "C",
+            "round": 1,
+            "stage": "public-replay",
+            "parent_artifact_id": "baseline-C",
+            "parent_checkpoint_sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+            "train_sha256": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+            "parent_files_sha256": [
+              "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+              null
+            ],
+            "action": "c_bounded",
+            "policy_context": {
+              "stage": "public-replay",
+              "train_sha256": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+              "validation_sha256": "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7"
+            },
+            "state_migration": null,
+            "action_requested": null,
+            "action_resolution": {
+              "reason": "initial_first_available",
+              "requested": null
+            },
+            "c_measurement_context": [
+              "public-replay",
+              "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7"
+            ],
+            "train_rows": 113089,
+            "changed_native_sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+            "c_risk_guard": {
+              "minimum_rmse_gain": 0.052868572566111514,
+              "nasa_growth_limit": 1.05,
+              "mae_growth_limit": 1.01,
+              "passed": true,
+              "reason": "primary_gain_and_available_risk_metrics_passed"
+            },
+            "recipe": {
+              "epochs": 0,
+              "solver_fits": 1,
+              "trees": 120,
+              "depth": 6,
+              "strength": 1.0,
+              "min_samples_leaf": 40,
+              "l2_regularization": 10.0,
+              "regime_features": true,
+              "clusters": 6,
+              "health_features": false,
+              "fit_rows": 113089,
+              "native_state_unchanged": true,
+              "uses_only_inputs_features": true,
+              "reused_matching_head": false,
+              "correction_bound_cycles": 30.0,
+              "fit_fingerprint": "954b88feb5c50fa345fcc6606be56bf97582e37ef0817039c856b867c25980ab",
+              "bounded_residual": true
+            },
+            "model_name": "Qwen/Qwen3.8-27B",
+            "eligible_child": true,
+            "measurement_ids": [
+              "local-C-1-m1",
+              "local-C-1-m2"
+            ],
+            "paired_parent": {
+              "rmse": 52.86857256611151,
+              "mae": 38.89982982666355,
+              "nasa_score": 5823439325.342463
+            },
+            "measured_child": {
+              "rmse": 47.66136008399762,
+              "mae": 33.91351379760582,
+              "nasa_score": 1718228347.9495432
+            },
+            "positive_is_better_gain": 5.2072124821138885,
+            "error": null,
+            "selection": "accepted",
+            "proposal": {
+              "selection": "child",
+              "next_action": "c_native_small",
+              "reason": "valid local fixture policy (conservative)"
+            },
+            "gateway_token_usage": {},
+            "selected_artifact_id": "local-C-1-m2",
+            "next_action_validation": {
+              "branch": "child",
+              "original": "c_native_small",
+              "actual": "c_native_small",
+              "reason": "accepted",
+              "allowed": [
+                "c_native_small",
+                "c_bounded_narrow",
+                "c_bounded_shrink"
+              ]
+            },
+            "cpu_seconds": 9.05137616,
+            "participant_wall_seconds": 14.409770135000144
+          },
+          "history_ids": [],
+          "model_call_ids": [
+            "fixture-C-1"
+          ],
+          "seed": 42,
+          "id": "history-C-1",
+          "trace": [
+            "history_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "candidate_request",
+            "model_request",
+            "upload_begin_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_chunk_request",
+            "upload_finish_request",
+            "state_request",
+            "round_complete"
+          ],
+          "measurements": [
+            {
+              "artifact_id": "local-C-1-m1",
+              "metrics": {
+                "rmse": 52.86857256611151,
+                "mae": 38.89982982666355,
+                "nasa_score": 5823439325.342463
+              },
+              "cached_identical_artifact": true,
+              "artifact": {
+                "artifact_id": "local-C-1-m1",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                    "size_bytes": 28848
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "C",
+                "round": 1,
+                "stage": "public-replay",
+                "parent_artifact_id": "baseline-C",
+                "parent_checkpoint_sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                "train_sha256": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+                "parent_files_sha256": [
+                  "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                  null
+                ],
+                "action": "c_bounded",
+                "policy_context": {
+                  "stage": "public-replay",
+                  "train_sha256": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+                  "validation_sha256": "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7"
+                },
+                "state_migration": null,
+                "action_requested": null,
+                "action_resolution": {
+                  "reason": "initial_first_available",
+                  "requested": null
+                },
+                "c_measurement_context": [
+                  "public-replay",
+                  "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7"
+                ],
+                "train_rows": 113089,
+                "changed_native_sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                "role": "paired_parent"
+              }
+            },
+            {
+              "artifact_id": "local-C-1-m2",
+              "metrics": {
+                "rmse": 47.66136008399762,
+                "mae": 33.91351379760582,
+                "nasa_score": 1718228347.9495432
+              },
+              "cached_identical_artifact": false,
+              "artifact": {
+                "artifact_id": "local-C-1-m2",
+                "artifact": {
+                  "checkpoint_paths": [
+                    "checkpoint.npz",
+                    "extension.npz"
+                  ],
+                  "code_paths": [],
+                  "predict_argv": [
+                    "python3",
+                    "/app/harness.py",
+                    "predict"
+                  ]
+                },
+                "files": [
+                  {
+                    "path": "checkpoint.npz",
+                    "sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                    "size_bytes": 28848
+                  },
+                  {
+                    "path": "extension.npz",
+                    "sha256": "sha256:87b342e5dacc9fcc2c20f4bc70bddf63bb151c7ae00d1398df5b17f7b3a7b00f",
+                    "size_bytes": 93037
+                  }
+                ]
+              },
+              "declaration": {
+                "dataset": "C",
+                "round": 1,
+                "stage": "public-replay",
+                "parent_artifact_id": "baseline-C",
+                "parent_checkpoint_sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                "train_sha256": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+                "parent_files_sha256": [
+                  "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                  null
+                ],
+                "action": "c_bounded",
+                "policy_context": {
+                  "stage": "public-replay",
+                  "train_sha256": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+                  "validation_sha256": "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7"
+                },
+                "state_migration": null,
+                "action_requested": null,
+                "action_resolution": {
+                  "reason": "initial_first_available",
+                  "requested": null
+                },
+                "c_measurement_context": [
+                  "public-replay",
+                  "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7"
+                ],
+                "train_rows": 113089,
+                "changed_native_sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                "recipe": {
+                  "epochs": 0,
+                  "solver_fits": 1,
+                  "trees": 120,
+                  "depth": 6,
+                  "strength": 1.0,
+                  "min_samples_leaf": 40,
+                  "l2_regularization": 10.0,
+                  "regime_features": true,
+                  "clusters": 6,
+                  "health_features": false,
+                  "fit_rows": 113089,
+                  "native_state_unchanged": true,
+                  "uses_only_inputs_features": true,
+                  "reused_matching_head": false,
+                  "correction_bound_cycles": 30.0,
+                  "fit_fingerprint": "954b88feb5c50fa345fcc6606be56bf97582e37ef0817039c856b867c25980ab",
+                  "bounded_residual": true
+                }
+              }
+            }
+          ],
+          "new_state_sha256": "sha256:b79da622bf7045e5c68d9a62268ecf89dc390f7fbfd907174af10e9dfc3cf84f",
+          "parent_state_sha256": null,
+          "upload_chunks": 9,
+          "bytes_uploaded": {
+            "candidate": 150733,
+            "state": 95985
+          },
+          "qwen": {
+            "call_id": "fixture-C-1",
+            "request": {
+              "facts": {
+                "dataset": "C",
+                "round": 1,
+                "metric": "rmse",
+                "direction": "minimize",
+                "action": "c_bounded",
+                "paired_parent": {
+                  "rmse": 52.86857256611151,
+                  "mae": 38.89982982666355,
+                  "nasa_score": 5823439325.342463
+                },
+                "child": {
+                  "rmse": 47.66136008399762,
+                  "mae": 33.91351379760582,
+                  "nasa_score": 1718228347.9495432
+                },
+                "positive_is_better_gain": 5.2072124821138885,
+                "eligible_child": true,
+                "failure": null,
+                "candidate_actions_for_next_round": [
+                  "c_bounded",
+                  "c_native_small",
+                  "c_bounded_narrow",
+                  "c_bounded_shrink"
+                ],
+                "next_if_parent": [
+                  "c_native_small",
+                  "c_bounded_narrow",
+                  "c_bounded_shrink"
+                ],
+                "next_if_child": [
+                  "c_native_small",
+                  "c_bounded_narrow",
+                  "c_bounded_shrink"
+                ],
+                "history_checkpoint_count": 0,
+                "recent_host_history": [],
+                "recent_attempts": [],
+                "c_risk_guard": {
+                  "minimum_rmse_gain": 0.052868572566111514,
+                  "nasa_growth_limit": 1.05,
+                  "mae_growth_limit": 1.01,
+                  "passed": true,
+                  "reason": "primary_gain_and_available_risk_metrics_passed"
+                },
+                "policy_context": {
+                  "stage": "public-replay",
+                  "train_sha256": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+                  "validation_sha256": "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7"
+                },
+                "state_migration": null,
+                "action_resolution": {
+                  "reason": "initial_first_available",
+                  "requested": null
+                }
+              }
+            },
+            "response": {
+              "choices": [
+                {
+                  "message": {
+                    "content": "{\"selection\": \"child\", \"next_action\": \"c_native_small\", \"reason\": \"valid local fixture policy (conservative)\"}"
+                  }
+                }
+              ]
+            }
+          },
+          "selected": {
+            "artifact_id": "local-C-1-m2",
+            "artifact": {
+              "checkpoint_paths": [
+                "checkpoint.npz",
+                "extension.npz"
+              ],
+              "code_paths": [],
+              "predict_argv": [
+                "python3",
+                "/app/harness.py",
+                "predict"
+              ]
+            },
+            "files": [
+              {
+                "path": "checkpoint.npz",
+                "sha256": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+                "size_bytes": 28848
+              },
+              {
+                "path": "extension.npz",
+                "sha256": "sha256:87b342e5dacc9fcc2c20f4bc70bddf63bb151c7ae00d1398df5b17f7b3a7b00f",
+                "size_bytes": 93037
+              }
+            ]
+          },
+          "selected_metrics": {
+            "rmse": 47.66136008399762,
+            "mae": 33.91351379760582,
+            "nasa_score": 1718228347.9495432
+          },
+          "wall_seconds": 15.115160477000245
+        }
+      ],
+      "hashes": {
+        "parent": "sha256:98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+        "train": "sha256:fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+        "validation": "sha256:0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7"
+      },
+      "validation_rows": 23049,
+      "accepted": 1,
+      "candidate_measurements": 2,
+      "real_local_candidate_fits": 1,
+      "new_full_prediction_passes": 3,
+      "elapsed_seconds": 22.819119879000937
+    }
+  },
+  "network": "none",
+  "scope": "local protocol fixture with valid decisions",
+  "image_bytes": 570679391,
+  "paid_request_count": 0,
+  "paid_charged_upper_cny": 0,
+  "official_scoring_ready": false
+}
